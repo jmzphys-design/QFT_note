@@ -1,0 +1,3817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 1: From Euclidean to Lorentzian | Advanced Topics in Quantum Field Theory</title>
+<meta name="description" content="Lecture notes for a one-semester graduate course: causality and positivity in Lorentzian QFT, the renormalization group, the S-matrix and integrable models in 1+1 dimensions, and resurgence. Sixteen weekly chapters with derivations, figures, interactive plots and exercises.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="week01" data-part="1" data-nav="pages">
+<header class="topbar">
+<button id="nav-toggle" class="bar-btn" type="button" aria-controls="nav" aria-expanded="false">Contents</button>
+<a class="brand" href="index.html">Advanced Topics in QFT</a>
+<span class="crumb" id="crumb">Week 1 · From Euclidean to Lorentzian</span>
+<button id="theme-toggle" class="bar-btn" type="button">Switch theme</button>
+</header>
+<nav id="nav" aria-label="Course contents">
+<a class="nav-home" href="index.html">Syllabus</a>
+<div class="nav-part" data-part="1"><div class="nav-part-title"><span>Part I</span>Causality and positivity</div>
+<a href="week01.html" class="here"><span class="wk">1</span>From Euclidean to Lorentzian</a>
+<a href="week02.html"><span class="wk">2</span>The forward tube, lightcones and operator orderings</a>
+<a href="week03.html"><span class="wk">3</span>Causality and unitarity as analytic statements</a>
+<a href="week04.html"><span class="wk">4</span>Rindler positivity and the bound on chaos</a>
+</div>
+<div class="nav-part" data-part="2"><div class="nav-part-title"><span>Part II</span>Renormalization group</div>
+<a href="week05.html"><span class="wk">5</span>Block spins: the renormalization group idea</a>
+<a href="week06.html"><span class="wk">6</span>Fixed points, scaling and universality</a>
+<a href="week07.html"><span class="wk">7</span>The perturbative renormalization group</a>
+<a href="week08.html"><span class="wk">8</span>Symmetry, marginality and low dimensions</a>
+</div>
+<div class="nav-part" data-part="3"><div class="nav-part-title"><span>Part III</span>S-matrix and integrability</div>
+<a href="week09.html"><span class="wk">9</span>Particles, fields and the S-matrix</a>
+<a href="week10.html"><span class="wk">10</span>Analyticity, crossing and two-particle scattering</a>
+<a href="week11.html"><span class="wk">11</span>Integrability and factorized scattering</a>
+<a href="week12.html"><span class="wk">12</span>Form factors and finite volume</a>
+</div>
+<div class="nav-part" data-part="4"><div class="nav-part-title"><span>Part IV</span>Resurgence</div>
+<a href="week13.html"><span class="wk">13</span>Asymptotic series and Borel summation</a>
+<a href="week14.html"><span class="wk">14</span>Lefschetz thimbles and the Stokes phenomenon</a>
+<a href="week15.html"><span class="wk">15</span>Transseries and resurgence</a>
+<a href="week16.html"><span class="wk">16</span>Resurgence in quantum field theory</a>
+</div>
+</nav>
+<main id="main">
+<article class="week"><header class="week-head"><div class="eyebrow">Part I · Week 1 · Lectures 1–2</div><h1>From Euclidean to Lorentzian</h1><p class="tagline">Correlation functions as boundary values of analytic functions</p></header>
+<p>Path integrals, lattice simulations and statistical mechanics all compute <em>Euclidean</em> correlation functions. Scattering, causality and real-time response are questions about <em>Lorentzian</em> ones. The two are related by analytic continuation, and Part I of this course is about what that sentence means precisely and how much physics is hidden in it. This week we set up the dictionary. The main result is simple to state: a Lorentzian correlator with a given operator ordering is the boundary value of a holomorphic function, and the ordering is remembered by the direction from which the boundary is approached. Everything can be understood in quantum mechanics with a Hamiltonian that is bounded below, so we first treat correlators as functions of time only and restore space next week.</p>
+<div class="lecture" id="w1-lec-1"><span class="lec-n">Lecture 1</span><span class="lec-t">Euclidean correlators and their continuation</span></div>
+<h2 id="w1-sec-1"><span class="num">1.1</span> The setting</h2>
+<p>We model a quantum field theory as a quantum-mechanical system with the following properties.</p>
+<ul><li>There is a Hilbert space <span class="m">\cH</span> and a self-adjoint Hamiltonian <span class="m">H</span> whose spectrum is bounded below and unbounded above.</li>
+<li>There is a unique vacuum <span class="m">\vac</span> with <span class="m">H\vac=0</span>, and every other state has <span class="m">H&gt;0</span>.</li>
+<li>There are <em>local operators</em> <span class="m">\cO(0)</span>. Their defining property, for this week, is that the amplitude for <span class="m">\cO(0)</span> to connect two energy eigenstates grows at most like a power of the energies. We will verify this in an example below.</li></ul>
+<p>The time-evolution operator can be studied for complex time. Two special cases are <span class="m">e^{-\tau H}</span> with <span class="m">\tau&gt;0</span>, which is bounded and damps high energies, and <span class="m">e^{-itH}</span> with <span class="m">t</span> real, which is unitary and merely oscillates. The entire structure of this week follows from the tension between these two: <em>damping makes sums converge, oscillation does not.</em></p>
+<h2 id="w1-sec-2"><span class="num">1.2</span> Euclidean correlators</h2>
+<p>Define Euclidean Heisenberg-picture operators by</p>
+<div class="eq" id="w1-eq-1"><div class="md">\cO^E(\tau)=e^{\tau H}\,\cO(0)\,e^{-\tau H}.</div><span class="eqno">(1.1)</span></div>
+<p>A vacuum correlator of such operators can be expanded by inserting complete sets of energy eigenstates <span class="m">\psi_1,\dots,\psi_{n-1}</span> between them. Using <span class="m">H\vac=0</span>,</p>
+<div class="eq" id="w1-eq-2"><div class="md">\begin{aligned}
+\lvac\cO_1^E(\tau_1)\cdots\cO_n^E(\tau_n)\vac
+&amp;=\lvac\cO_1(0)\,e^{-(\tau_1-\tau_2)H}\,\cO_2(0)\cdots e^{-(\tau_{n-1}-\tau_n)H}\,\cO_n(0)\vac\\
+&amp;=\sum_{\psi_1,\dots,\psi_{n-1}}\lvac\cO_1\ket{\psi_1}\bra{\psi_1}\cO_2\ket{\psi_2}\cdots\bra{\psi_{n-1}}\cO_n\vac\\
+&amp;\qquad\qquad\times e^{-(\tau_1-\tau_2)E_1}\cdots e^{-(\tau_{n-1}-\tau_n)E_{n-1}} .
+\end{aligned}</div><span class="eqno">(1.2)</span></div>
+<div class="thm claim plain" id="w1-thm-1"><p><span class="thm-head">Claim 1.1.</span> 
+In Euclidean signature, only time-ordered products of local operators make sense.</p></div>
+<p>Indeed, if <span class="m">\tau_1&gt;\tau_2&gt;\dots&gt;\tau_n</span> then every exponential in <a class="ref" href="#w1-eq-2">(1.2)</a> damps high-energy states, and since the matrix elements grow only like powers of the energies the sum converges. If instead some pair is out of order, say <span class="m">\tau_2&gt;\tau_1</span>, the factor <span class="m">e^{-(\tau_1-\tau_2)H}</span> enhances high-energy states exponentially, which overwhelms any power law, and the expression is infinite. For this reason one defines the Euclidean correlator with the operators automatically arranged in decreasing order of <span class="m">\tau</span>,</p>
+<div class="eq" id="w1-eq-3"><div class="md">\vev{\cO_1^E(\tau_1)\cdots\cO_n^E(\tau_n)}
+=\lvac\cO_1^E(\tau_1)\cdots\cO_n^E(\tau_n)\vac\;\theta(\tau_1&gt;\dots&gt;\tau_n)+\text{permutations}.</div><span class="eqno">(1.3)</span></div>
+<p>This is the object that a Euclidean path integral computes. Permutation symmetry is built in: the time-ordering symbol does not care in which order we write the operators.</p>
+<div class="thm example upright" id="w1-thm-2"><p><span class="thm-head">Example 1.2 <span class="thm-title">(Harmonic oscillator)</span>.</span> 
+For <span class="m">H=\omega\,a^\dagger a</span> and <span class="m">x=(a+a^\dagger)/\sqrt{2m\omega}</span>, the operator <span class="m">x</span> connects the vacuum only to the first excited state, so for <span class="m">\tau&gt;0</span></p>
+<div class="eq" id="w1-eq-4"><div class="md">\lvac x^E(\tau)\,x^E(0)\vac=\abs{\bra{1}x\vac}^2e^{-\omega\tau}=\frac{e^{-\omega\tau}}{2m\omega},
+\qquad\text{and}\qquad \vev{x^E(\tau)x^E(0)}=\frac{e^{-\omega\abs{\tau}}}{2m\omega}.</div><span class="eqno">(1.4)</span></div>
+<p>The time-ordered correlator is continuous but not analytic at <span class="m">\tau=0</span>: it is two different analytic functions, <span class="m">e^{-\omega\tau}</span> and <span class="m">e^{+\omega\tau}</span>, glued together. Keep this picture in mind.</p></div>
+<div class="thm example upright" id="w1-thm-3"><p><span class="thm-head">Example 1.3 <span class="thm-title">(A continuous spectrum)</span>.</span> 
+A scale-invariant theory in one dimension has two-point functions that are pure powers,</p>
+<div class="eq" id="w1-eq-5"><div class="md">\lvac\cO^E(\tau)\cO^E(0)\vac=\sum_\psi\abs{\bra{\psi}\cO(0)\vac}^2e^{-\tau E_\psi}=\frac{1}{\tau^{2\Delta}}\qquad(\tau&gt;0),</div><span class="eqno">(1.5)</span></div>
+<p>where <span class="m">\Delta</span> is the scaling dimension of <span class="m">\cO</span>. What does the spectrum look like? Collect the states into a spectral density <span class="m">\rho(E)=\sum_\psi\abs{\bra{\psi}\cO(0)\vac}^2\delta(E-E_\psi)</span>, so that the correlator is its Laplace transform, <span class="m">\int_0^\infty\dd E\,\rho(E)e^{-\tau E}</span>. Euler’s integral for the Gamma function reads</p>
+<div class="eq" id="w1-eq-6"><div class="md">\frac{1}{\tau^{2\Delta}}=\frac{1}{\Gamma(2\Delta)}\int_0^\infty\dd E\;E^{2\Delta-1}e^{-\tau E}\qquad(\Re\tau&gt;0,\ \Delta&gt;0),</div><span class="eqno">(1.6)</span></div>
+<p>and the inverse Laplace transform is unique, so</p>
+<div class="eq" id="w1-eq-7"><div class="md">\rho(E)=\frac{E^{2\Delta-1}}{\Gamma(2\Delta)}\,\theta(E).</div><span class="eqno">(1.7)</span></div>
+<p>The amplitude to create a state of energy <span class="m">E</span> grows like a power of <span class="m">E</span>, as we assumed of local operators. Also note that <span class="m">\rho</span> is a positive, locally integrable density precisely when <span class="m">\Delta&gt;0</span>. We will meet this condition again.</p></div>
+<h3 id="w1-sec-2-1"><span class="num">1.2.1</span> Reflection positivity</h3>
+<p>Unitarity, the positivity of the norm on <span class="m">\cH</span>, leaves a clear mark on Euclidean correlators. Consider a state made by acting on the vacuum with operators at negative Euclidean times,</p>
+<div class="eq" id="w1-eq-8"><div class="md">\ket{\Psi}=\int_{\tau_i&lt;0}\dd\tau_1\cdots\dd\tau_n\;f(\tau_1,\dots,\tau_n)\,\cO_1^E(\tau_1)\cdots\cO_n^E(\tau_n)\vac .</div><span class="eqno">(1.8)</span></div>
+<p>To write the bra we need the adjoint of a Euclidean operator. Since <span class="m">H</span> is Hermitian,</p>
+<div class="eq" id="w1-eq-9"><div class="md">\big(\cO^E(\tau)\big)^\dagger=\big(e^{\tau H}\cO(0)e^{-\tau H}\big)^\dagger=e^{-\tau H}\cO^\dagger(0)e^{\tau H}=\cO^{\dagger E}(-\tau).</div><span class="eqno">(1.9)</span></div>
+<p>Hermitian conjugation therefore <em>reflects</em> Euclidean time. The norm of <span class="m">\ket\Psi</span> is a Euclidean correlator with insertions placed symmetrically about <span class="m">\tau=0</span>,</p>
+<div class="eq" id="w1-eq-10"><div class="md">\vev{\Psi|\Psi}=\int f^*f\;\lvac\cO_n^{\dagger E}(-\tau_n)\cdots\cO_1^{\dagger E}(-\tau_1)\;\cO_1^E(\tau_1)\cdots\cO_n^E(\tau_n)\vac\;\ge0 .</div><span class="eqno">(1.10)</span></div>
+<p>The operators on the right are automatically time-ordered, because everything in the bra sits at later Euclidean time than everything in the ket. Property <a class="ref" href="#w1-eq-10">(1.10)</a> is called <em>reflection positivity</em> (Figure <a class="ref" href="#w1-fig-w01-reflection">1.1</a>). States of the form <a class="ref" href="#w1-eq-8">(1.8)</a> are dense in <span class="m">\cH</span>, so reflection positivity is the complete Euclidean statement of unitarity.</p>
+<figure class="fig" id="w1-fig-w01-reflection" style="--w:62%"><svg viewBox="0 0 322.56 228.96" role="img" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs></defs><g id="figure_1"><g id="patch_1"><path d="M 0 228.96 
+L 322.56 228.96 
+L 322.56 -0 
+L 0 -0 
+L 0 228.96 
+z
+" style="fill: none"/></g><g id="axes_1"><g id="patch_2"><path d="M 2.88 226.08 
+L 319.68 226.08 
+L 319.68 2.88 
+L 2.88 2.88 
+L 2.88 226.08 
+z
+" style="fill: none"/></g><g id="patch_3"><path d="M 32.58 215.934545 
+L 289.98 215.934545 
+L 289.98 119.552727 
+L 32.58 119.552727 
+z
+" clip-path="url(#p7fb3445feb)" style="fill: var(--f-c1); opacity: 0.1"/></g><g id="patch_4"><path d="M 32.58 119.552727 
+L 289.98 119.552727 
+L 289.98 23.170909 
+L 32.58 23.170909 
+z
+" clip-path="url(#p7fb3445feb)" style="fill: var(--f-c2); opacity: 0.1"/></g><g id="matplotlib.axis_1"/><g id="matplotlib.axis_2"/><g id="line2d_1"><path d="M 32.58 119.552727 
+L 289.98 119.552727 
+" clip-path="url(#p7fb3445feb)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: var(--f-ink); stroke-linecap: round"/></g><g id="line2d_2"><path d="M 87.03 155.061818 
+L 87.03 84.043636 
+" clip-path="url(#p7fb3445feb)" style="fill: none; stroke-dasharray: 0.7,1.4; stroke-dashoffset: 0; stroke: var(--f-mut); stroke-width: 0.7; stroke-linecap: round"/></g><g id="line2d_3"><path d="M 166.23 188.034545 
+L 166.23 51.070909 
+" clip-path="url(#p7fb3445feb)" style="fill: none; stroke-dasharray: 0.7,1.4; stroke-dashoffset: 0; stroke: var(--f-mut); stroke-width: 0.7; stroke-linecap: round"/></g><g id="line2d_4"><path d="M 240.48 144.916364 
+L 240.48 94.189091 
+" clip-path="url(#p7fb3445feb)" style="fill: none; stroke-dasharray: 0.7,1.4; stroke-dashoffset: 0; stroke: var(--f-mut); stroke-width: 0.7; stroke-linecap: round"/></g><g id="text_1"><g style="fill: var(--f-ink)" transform="translate(293.94 122.612727) scale(0.1 -0.1)"><defs><path id="Cmmi10-2b" d="M 997 97 
+Q 997 141 1006 166 
+L 1678 2363 
+L 1100 2363 
+Q 866 2363 662 2216 
+Q 459 2069 325 1844 
+Q 313 1819 288 1819 
+L 213 1819 
+Q 153 1819 153 1881 
+Q 153 1894 166 1919 
+Q 375 2275 614 2517 
+Q 853 2759 1153 2759 
+L 3116 2759 
+Q 3184 2759 3231 2712 
+Q 3278 2666 3278 2597 
+Q 3278 2503 3211 2433 
+Q 3144 2363 3047 2363 
+L 1888 2363 
+L 1459 153 
+Q 1434 50 1365 -17 
+Q 1297 -84 1191 -84 
+Q 1109 -84 1053 -32 
+Q 997 19 997 97 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-29" d="M 481 850 
+Q 428 850 393 890 
+Q 359 931 359 978 
+Q 359 1031 393 1068 
+Q 428 1106 481 1106 
+L 4500 1106 
+Q 4547 1106 4581 1068 
+Q 4616 1031 4616 978 
+Q 4616 931 4581 890 
+Q 4547 850 4500 850 
+L 481 850 
+z
+M 481 2094 
+Q 428 2094 393 2131 
+Q 359 2169 359 2222 
+Q 359 2269 393 2309 
+Q 428 2350 481 2350 
+L 4500 2350 
+Q 4547 2350 4581 2309 
+Q 4616 2269 4616 2222 
+Q 4616 2169 4581 2131 
+Q 4547 2094 4500 2094 
+L 481 2094 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-28" d="M 1600 -141 
+Q 816 -141 533 504 
+Q 250 1150 250 2041 
+Q 250 2597 351 3087 
+Q 453 3578 754 3920 
+Q 1056 4263 1600 4263 
+Q 2022 4263 2290 4056 
+Q 2559 3850 2700 3523 
+Q 2841 3197 2892 2823 
+Q 2944 2450 2944 2041 
+Q 2944 1491 2842 1011 
+Q 2741 531 2444 195 
+Q 2147 -141 1600 -141 
+z
+M 1600 25 
+Q 1956 25 2131 390 
+Q 2306 756 2347 1200 
+Q 2388 1644 2388 2144 
+Q 2388 2625 2347 3031 
+Q 2306 3438 2132 3767 
+Q 1959 4097 1600 4097 
+Q 1238 4097 1063 3765 
+Q 888 3434 847 3029 
+Q 806 2625 806 2144 
+Q 806 1788 823 1472 
+Q 841 1156 916 820 
+Q 991 484 1158 254 
+Q 1325 25 1600 25 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmmi10-2b" transform="translate(0 0.390625)"/><use xlink:href="#Cmr10-29" transform="translate(63.701229 0.390625)"/><use xlink:href="#Cmr10-28" transform="translate(161.386833 0.390625)"/></g></g><g id="patch_5"><path d="M 15.255 205.789091 
+Q 15.255 114.48 15.255 24.065336 
+" style="fill: none; stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/><path d="M 13.655 27.265336 
+L 15.255 24.065336 
+L 16.855 27.265336 
+z
+" style="fill: var(--f-mut); stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/></g><g id="text_2"><g style="fill: var(--f-ink)" transform="translate(13.055 16.158182) scale(0.1 -0.1)"><use xlink:href="#Cmmi10-2b" transform="translate(0 0.890625)"/></g></g><g id="text_3"><g style="fill: var(--f-ink)" transform="translate(93.96 165.658182) scale(0.1 -0.1)"><defs><path id="Cmsy10-2e" d="M 1863 -141 
+Q 1159 -141 762 357 
+Q 366 856 366 1581 
+Q 366 2528 991 3366 
+Q 1138 3559 1419 3828 
+Q 1700 4097 1990 4294 
+Q 2281 4491 2484 4513 
+L 2516 4513 
+Q 2559 4491 2559 4459 
+Q 2559 4434 2534 4397 
+Q 2497 4350 2214 4150 
+Q 1931 3950 1900 3922 
+Q 1606 3666 1394 3353 
+Q 1172 3022 1053 2637 
+Q 934 2253 934 1850 
+Q 934 1422 1092 1051 
+Q 1250 681 1567 459 
+Q 1884 238 2322 238 
+Q 2781 238 3173 470 
+Q 3566 703 3834 1078 
+Q 4103 1453 4253 1914 
+Q 4403 2375 4403 2809 
+Q 4403 3159 4298 3457 
+Q 4194 3756 3969 3945 
+Q 3744 4134 3397 4134 
+Q 3256 4134 3128 4078 
+Q 2919 3966 2730 3673 
+Q 2541 3381 2413 3072 
+Q 2347 2959 2203 2875 
+Q 2059 2791 1925 2778 
+L 1894 2778 
+Q 1881 2784 1865 2796 
+Q 1850 2809 1850 2828 
+Q 1850 2841 1856 2859 
+Q 2144 3581 2644 4006 
+Q 2913 4238 3209 4375 
+Q 3506 4513 3822 4513 
+L 3859 4513 
+Q 4247 4513 4494 4313 
+Q 4741 4113 4856 3786 
+Q 4972 3459 4972 3084 
+Q 4972 2669 4861 2269 
+Q 4750 1869 4545 1519 
+Q 4341 1169 4044 872 
+Q 3741 575 3398 350 
+Q 3056 125 2668 -8 
+Q 2281 -141 1894 -141 
+L 1863 -141 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-64" d="M 594 0 
+L 594 225 
+Q 1394 225 1394 428 
+L 1394 3788 
+Q 1063 3628 556 3628 
+L 556 3853 
+Q 1341 3853 1741 4263 
+L 1831 4263 
+Q 1853 4263 1873 4245 
+Q 1894 4228 1894 4206 
+L 1894 428 
+Q 1894 225 2694 225 
+L 2694 0 
+L 594 0 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-77" d="M 1984 -1588 
+Q 1628 -1306 1370 -942 
+Q 1113 -578 948 -165 
+Q 784 247 703 697 
+Q 622 1147 622 1600 
+Q 622 2059 703 2509 
+Q 784 2959 951 3375 
+Q 1119 3791 1378 4153 
+Q 1638 4516 1984 4788 
+Q 1984 4800 2016 4800 
+L 2075 4800 
+Q 2094 4800 2109 4783 
+Q 2125 4766 2125 4744 
+Q 2125 4716 2113 4703 
+Q 1800 4397 1592 4047 
+Q 1384 3697 1257 3301 
+Q 1131 2906 1075 2482 
+Q 1019 2059 1019 1600 
+Q 1019 -434 2106 -1491 
+Q 2125 -1509 2125 -1544 
+Q 2125 -1559 2108 -1579 
+Q 2091 -1600 2075 -1600 
+L 2016 -1600 
+Q 1984 -1600 1984 -1588 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-44" d="M 416 -1600 
+Q 359 -1600 359 -1544 
+Q 359 -1516 372 -1503 
+Q 1466 -434 1466 1600 
+Q 1466 3634 384 4691 
+Q 359 4706 359 4744 
+Q 359 4766 376 4783 
+Q 394 4800 416 4800 
+L 475 4800 
+Q 494 4800 506 4788 
+Q 966 4425 1272 3906 
+Q 1578 3388 1720 2800 
+Q 1863 2213 1863 1600 
+Q 1863 1147 1786 708 
+Q 1709 269 1542 -157 
+Q 1375 -584 1119 -945 
+Q 863 -1306 506 -1588 
+Q 494 -1600 475 -1600 
+L 416 -1600 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmsy10-2e"/><use xlink:href="#Cmr10-64" transform="translate(83.594135 -14.999962) scale(0.7)"/><use xlink:href="#Cmr10-77" transform="translate(124.31455 0)"/><use xlink:href="#Cmmi10-2b" transform="translate(163.132909 0)"/><use xlink:href="#Cmr10-64" transform="translate(206.834081 -14.999962) scale(0.7)"/><use xlink:href="#Cmr10-44" transform="translate(247.554497 0)"/></g></g><g id="text_4"><g style="fill: var(--f-ink)" transform="translate(93.96 77.707273) scale(0.1 -0.1)"><defs><path id="STIXGeneral-Regular-329" d="M 1536 -954 
+L 1536 -166 
+Q 1536 282 1459 790 
+Q 1382 1299 1267 1619 
+Q 1536 1894 1536 2803 
+Q 1242 2778 954 2662 
+Q 749 2586 659 2586 
+Q 378 2586 378 2861 
+Q 378 2982 448 3062 
+Q 518 3142 627 3142 
+Q 730 3142 941 3059 
+Q 1280 2925 1536 2918 
+Q 1536 3181 1507 3337 
+Q 1478 3494 1382 3738 
+Q 1306 3930 1306 4038 
+Q 1306 4147 1398 4236 
+Q 1491 4326 1606 4326 
+Q 1722 4326 1814 4236 
+Q 1907 4147 1907 4038 
+Q 1907 3942 1824 3738 
+Q 1728 3501 1702 3344 
+Q 1677 3187 1677 2918 
+Q 1933 2925 2266 3059 
+Q 2470 3142 2586 3142 
+Q 2688 3142 2758 3062 
+Q 2829 2982 2829 2860 
+Q 2829 2739 2761 2662 
+Q 2694 2586 2592 2586 
+Q 2458 2586 2253 2662 
+Q 1952 2778 1677 2803 
+Q 1677 1901 1939 1619 
+Q 1677 941 1677 -166 
+L 1677 -954 
+L 1536 -954 
+z
+" transform="scale(0.015625)"/><path id="Cmsy10-11" d="M 653 1472 
+Q 600 1472 565 1512 
+Q 531 1553 531 1600 
+Q 531 1647 565 1687 
+Q 600 1728 653 1728 
+L 4325 1728 
+Q 4375 1728 4408 1687 
+Q 4441 1647 4441 1600 
+Q 4441 1553 4408 1512 
+Q 4375 1472 4325 1472 
+L 653 1472 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmsy10-2e" transform="translate(0 0.805573)"/><use xlink:href="#STIXGeneral-Regular-329" transform="translate(97.594175 45.684375) scale(0.7)"/><use xlink:href="#Cmr10-64" transform="translate(83.594135 -36.376562) scale(0.7)"/><use xlink:href="#Cmr10-77" transform="translate(152.314598 0.805573)"/><use xlink:href="#Cmsy10-11" transform="translate(191.132958 0.805573)"/><use xlink:href="#Cmmi10-2b" transform="translate(268.818504 0.805573)"/><use xlink:href="#Cmr10-64" transform="translate(312.519676 -14.194389) scale(0.7)"/><use xlink:href="#Cmr10-44" transform="translate(353.240092 0.805573)"/></g></g><g id="text_5"><g style="fill: var(--f-ink)" transform="translate(173.16 198.630909) scale(0.1 -0.1)"><defs><path id="Cmr10-31" d="M 319 0 
+L 319 172 
+Q 319 188 331 206 
+L 1325 1306 
+Q 1550 1550 1690 1715 
+Q 1831 1881 1968 2097 
+Q 2106 2313 2186 2536 
+Q 2266 2759 2266 3009 
+Q 2266 3272 2169 3511 
+Q 2072 3750 1880 3894 
+Q 1688 4038 1416 4038 
+Q 1138 4038 916 3870 
+Q 694 3703 603 3438 
+Q 628 3444 672 3444 
+Q 816 3444 917 3347 
+Q 1019 3250 1019 3097 
+Q 1019 2950 917 2848 
+Q 816 2747 672 2747 
+Q 522 2747 420 2851 
+Q 319 2956 319 3097 
+Q 319 3338 409 3548 
+Q 500 3759 670 3923 
+Q 841 4088 1055 4175 
+Q 1269 4263 1509 4263 
+Q 1875 4263 2190 4108 
+Q 2506 3953 2690 3670 
+Q 2875 3388 2875 3009 
+Q 2875 2731 2753 2481 
+Q 2631 2231 2440 2026 
+Q 2250 1822 1953 1562 
+Q 1656 1303 1563 1216 
+L 838 519 
+L 1453 519 
+Q 1906 519 2211 526 
+Q 2516 534 2534 550 
+Q 2609 631 2688 1141 
+L 2875 1141 
+L 2694 0 
+L 319 0 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmsy10-2e"/><use xlink:href="#Cmr10-31" transform="translate(83.594135 -14.999962) scale(0.7)"/><use xlink:href="#Cmr10-77" transform="translate(124.31455 0)"/><use xlink:href="#Cmmi10-2b" transform="translate(163.132909 0)"/><use xlink:href="#Cmr10-31" transform="translate(206.834081 -14.999962) scale(0.7)"/><use xlink:href="#Cmr10-44" transform="translate(247.554497 0)"/></g></g><g id="text_6"><g style="fill: var(--f-ink)" transform="translate(173.16 44.734545) scale(0.1 -0.1)"><use xlink:href="#Cmsy10-2e" transform="translate(0 0.805573)"/><use xlink:href="#STIXGeneral-Regular-329" transform="translate(97.594175 45.684375) scale(0.7)"/><use xlink:href="#Cmr10-31" transform="translate(83.594135 -36.376562) scale(0.7)"/><use xlink:href="#Cmr10-77" transform="translate(152.314598 0.805573)"/><use xlink:href="#Cmsy10-11" transform="translate(191.132958 0.805573)"/><use xlink:href="#Cmmi10-2b" transform="translate(268.818504 0.805573)"/><use xlink:href="#Cmr10-31" transform="translate(312.519676 -14.194389) scale(0.7)"/><use xlink:href="#Cmr10-44" transform="translate(353.240092 0.805573)"/></g></g><g id="text_7"><g style="fill: var(--f-ink)" transform="translate(247.41 155.512727) scale(0.1 -0.1)"><defs><path id="Cmr10-6e" d="M 609 494 
+Q 759 275 1012 169 
+Q 1266 63 1556 63 
+Q 1928 63 2084 380 
+Q 2241 697 2241 1100 
+Q 2241 1281 2208 1462 
+Q 2175 1644 2097 1800 
+Q 2019 1956 1883 2050 
+Q 1747 2144 1550 2144 
+L 1125 2144 
+Q 1069 2144 1069 2203 
+L 1069 2259 
+Q 1069 2309 1125 2309 
+L 1478 2338 
+Q 1703 2338 1851 2506 
+Q 2000 2675 2069 2917 
+Q 2138 3159 2138 3378 
+Q 2138 3684 1994 3881 
+Q 1850 4078 1556 4078 
+Q 1313 4078 1091 3986 
+Q 869 3894 738 3706 
+Q 750 3709 759 3711 
+Q 769 3713 781 3713 
+Q 925 3713 1022 3613 
+Q 1119 3513 1119 3372 
+Q 1119 3234 1022 3134 
+Q 925 3034 781 3034 
+Q 641 3034 541 3134 
+Q 441 3234 441 3372 
+Q 441 3647 606 3850 
+Q 772 4053 1033 4158 
+Q 1294 4263 1556 4263 
+Q 1750 4263 1965 4205 
+Q 2181 4147 2356 4039 
+Q 2531 3931 2642 3762 
+Q 2753 3594 2753 3378 
+Q 2753 3109 2633 2881 
+Q 2513 2653 2303 2487 
+Q 2094 2322 1844 2241 
+Q 2122 2188 2372 2031 
+Q 2622 1875 2773 1631 
+Q 2925 1388 2925 1106 
+Q 2925 753 2731 467 
+Q 2538 181 2222 20 
+Q 1906 -141 1556 -141 
+Q 1256 -141 954 -26 
+Q 653 88 461 316 
+Q 269 544 269 863 
+Q 269 1022 375 1128 
+Q 481 1234 641 1234 
+Q 744 1234 830 1186 
+Q 916 1138 964 1050 
+Q 1013 963 1013 863 
+Q 1013 706 903 600 
+Q 794 494 641 494 
+L 609 494 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmsy10-2e"/><use xlink:href="#Cmr10-6e" transform="translate(83.594135 -14.999962) scale(0.7)"/><use xlink:href="#Cmr10-77" transform="translate(124.31455 0)"/><use xlink:href="#Cmmi10-2b" transform="translate(163.132909 0)"/><use xlink:href="#Cmr10-6e" transform="translate(206.834081 -14.999962) scale(0.7)"/><use xlink:href="#Cmr10-44" transform="translate(247.554497 0)"/></g></g><g id="text_8"><g style="fill: var(--f-ink)" transform="translate(247.41 87.752727) scale(0.1 -0.1)"><use xlink:href="#Cmsy10-2e" transform="translate(0 0.805573)"/><use xlink:href="#STIXGeneral-Regular-329" transform="translate(97.594175 45.684375) scale(0.7)"/><use xlink:href="#Cmr10-6e" transform="translate(83.594135 -36.376562) scale(0.7)"/><use xlink:href="#Cmr10-77" transform="translate(152.314598 0.805573)"/><use xlink:href="#Cmsy10-11" transform="translate(191.132958 0.805573)"/><use xlink:href="#Cmmi10-2b" transform="translate(268.818504 0.805573)"/><use xlink:href="#Cmr10-6e" transform="translate(312.519676 -14.194389) scale(0.7)"/><use xlink:href="#Cmr10-44" transform="translate(353.240092 0.805573)"/></g></g><g id="text_9"><g style="fill: var(--f-ink)" transform="translate(40.005 203.803636) scale(0.12 -0.12)"><defs><path id="Cmsy10-2f" d="M 763 -1484 
+L 763 4684 
+Q 763 4734 800 4767 
+Q 838 4800 891 4800 
+Q 938 4800 978 4767 
+Q 1019 4734 1019 4684 
+L 1019 -1484 
+Q 1019 -1534 978 -1567 
+Q 938 -1600 891 -1600 
+Q 838 -1600 800 -1567 
+Q 763 -1534 763 -1484 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-f" d="M 1369 0 
+L 1369 225 
+Q 2188 225 2188 428 
+L 2188 897 
+Q 1831 944 1573 1083 
+Q 1316 1222 1141 1447 
+Q 966 1672 877 1970 
+Q 788 2269 788 2613 
+Q 788 3366 422 3366 
+Q 406 3366 382 3386 
+Q 359 3406 359 3425 
+L 359 3475 
+Q 359 3497 379 3514 
+Q 400 3531 422 3531 
+L 850 3531 
+Q 1053 3531 1162 3386 
+Q 1272 3241 1308 3044 
+Q 1344 2847 1344 2638 
+Q 1344 2069 1528 1639 
+Q 1713 1209 2188 1081 
+L 2188 3944 
+Q 2188 4147 1369 4147 
+L 1369 4372 
+L 3566 4372 
+L 3566 4147 
+Q 2747 4147 2747 3944 
+L 2747 1075 
+Q 3081 1159 3278 1398 
+Q 3475 1638 3551 1956 
+Q 3628 2275 3628 2638 
+Q 3628 2981 3731 3256 
+Q 3834 3531 4122 3531 
+L 4550 3531 
+Q 4572 3531 4594 3514 
+Q 4616 3497 4616 3475 
+L 4616 3425 
+Q 4616 3403 4591 3384 
+Q 4566 3366 4550 3366 
+Q 4184 3366 4184 2613 
+Q 4184 2266 4093 1967 
+Q 4003 1669 3820 1442 
+Q 3638 1216 3373 1077 
+Q 3109 938 2747 891 
+L 2747 428 
+Q 2747 225 3566 225 
+L 3566 0 
+L 1369 0 
+z
+" transform="scale(0.015625)"/><path id="Cmex10-40" d="M 500 -7297 
+Q 500 -7263 513 -7250 
+L 2119 -3584 
+L 513 84 
+Q 500 97 500 128 
+Q 500 175 537 215 
+Q 575 256 628 256 
+Q 703 256 750 178 
+L 2381 -3541 
+Q 2388 -3553 2388 -3584 
+Q 2388 -3616 2381 -3634 
+L 750 -7347 
+Q 700 -7425 628 -7425 
+Q 575 -7425 537 -7384 
+Q 500 -7344 500 -7297 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmsy10-2f" transform="translate(0 0.658854)"/><use xlink:href="#Cmr10-f" transform="translate(27.685547 0.658854)"/><use xlink:href="#Cmex10-40" transform="translate(105.371094 94)"/></g></g><g id="text_10"><g style="fill: var(--f-ink)" transform="translate(40.005 44.061818) scale(0.12 -0.12)"><defs><path id="Cmex10-61" d="M 2272 -7347 
+L 641 -3634 
+Q 628 -3616 628 -3584 
+Q 628 -3553 641 -3541 
+L 2272 178 
+Q 2303 256 2388 256 
+Q 2434 256 2475 215 
+Q 2516 175 2516 128 
+Q 2516 97 2509 84 
+L 897 -3584 
+L 2509 -7250 
+Q 2516 -7263 2516 -7297 
+Q 2516 -7344 2475 -7384 
+Q 2434 -7425 2388 -7425 
+Q 2306 -7425 2272 -7347 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmex10-61" transform="translate(0 94)"/><use xlink:href="#Cmr10-f" transform="translate(47.216797 0.658854)"/><use xlink:href="#Cmsy10-2f" transform="translate(124.902344 0.658854)"/></g></g><g id="line2d_5"><defs><path id="m6c6c63d35e" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: var(--f-c1); stroke-width: 1.3"/></defs><g clip-path="url(#p7fb3445feb)"><use xlink:href="#m6c6c63d35e" x="87.03" y="155.061818" style="fill: var(--f-c1); stroke: var(--f-c1); stroke-width: 1.3"/></g></g><g id="line2d_6"><defs><path id="m5fb864f79d" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: var(--f-c2); stroke-width: 1.3"/></defs><g clip-path="url(#p7fb3445feb)"><use xlink:href="#m5fb864f79d" x="87.03" y="84.043636" style="fill: var(--f-bg); stroke: var(--f-c2); stroke-width: 1.3"/></g></g><g id="line2d_7"><g clip-path="url(#p7fb3445feb)"><use xlink:href="#m6c6c63d35e" x="166.23" y="188.034545" style="fill: var(--f-c1); stroke: var(--f-c1); stroke-width: 1.3"/></g></g><g id="line2d_8"><g clip-path="url(#p7fb3445feb)"><use xlink:href="#m5fb864f79d" x="166.23" y="51.070909" style="fill: var(--f-bg); stroke: var(--f-c2); stroke-width: 1.3"/></g></g><g id="line2d_9"><g clip-path="url(#p7fb3445feb)"><use xlink:href="#m6c6c63d35e" x="240.48" y="144.916364" style="fill: var(--f-c1); stroke: var(--f-c1); stroke-width: 1.3"/></g></g><g id="line2d_10"><g clip-path="url(#p7fb3445feb)"><use xlink:href="#m5fb864f79d" x="240.48" y="94.189091" style="fill: var(--f-bg); stroke: var(--f-c2); stroke-width: 1.3"/></g></g></g></g><defs><clipPath id="p7fb3445feb"><rect x="2.88" y="2.88" width="316.8" height="223.2"/></clipPath></defs></svg><figcaption><span class="fig-n">Figure 1.1.</span> Reflection positivity. Operators in the lower half-plane prepare a ket; their conjugates at the mirror-image points prepare the corresponding bra. The full correlator is a norm and cannot be negative.</figcaption></figure>
+<div class="thm example upright" id="w1-thm-4"><p><span class="thm-head">Example 1.4 <span class="thm-title">(Reflection positivity of a power law)</span>.</span> 
+Take the two-point function <a class="ref" href="#w1-eq-5">(1.5)</a> and <span class="m">\ket\Psi=\sum_ic_i\,\cO^E(-\tau_i)\vac</span> with <span class="m">\tau_i&gt;0</span>. Then, using <a class="ref" href="#w1-eq-6">(1.6)</a>,</p>
+<div class="eq" id="w1-eq-11"><div class="md">\vev{\Psi|\Psi}=\sum_{i,j}\frac{c_i^*c_j}{(\tau_i+\tau_j)^{2\Delta}}
+=\frac{1}{\Gamma(2\Delta)}\int_0^\infty\dd E\,E^{2\Delta-1}\,\Big|\sum_ic_ie^{-\tau_iE}\Big|^2 .</div><span class="eqno">(1.11)</span></div>
+<p>For <span class="m">\Delta&gt;0</span> this is manifestly non-negative: the matrix <span class="m">M_{ij}=(\tau_i+\tau_j)^{-2\Delta}</span> is positive definite. For <span class="m">\Delta&lt;0</span> it is not (try two points). Positivity of the spectral density and reflection positivity are the same statement.</p></div>
+<h2 id="w1-sec-3"><span class="num">1.3</span> Analytic continuation in time</h2>
+<p>The <span class="m">\theta</span>-functions in <a class="ref" href="#w1-eq-3">(1.3)</a> cannot be continued to complex times in any natural way. We should think of the Euclidean correlator as a collection of different functions, one for each ordering of the <span class="m">\tau_i</span>, as in Example <a class="ref" href="#w1-thm-2">1.2</a>, and continue each of them separately. Fix one ordering and write</p>
+<div class="eq" id="w1-eq-12"><div class="md">F(\tau_1,\dots,\tau_n)=\lvac\cO_1^E(\tau_1)\cdots\cO_n^E(\tau_n)\vac .</div><span class="eqno">(1.12)</span></div>
+<div class="thm theorem plain" id="w1-thm-5"><p><span class="thm-head">Theorem 1.5 <span class="thm-title">(Domain of holomorphy)</span>.</span> 
+<span class="m">F(\tau_1,\dots,\tau_n)</span> extends to a holomorphic function of its arguments in the region</p>
+<div class="eq" id="w1-eq-13"><div class="md">\Re\tau_1&gt;\Re\tau_2&gt;\dots&gt;\Re\tau_n .</div><span class="eqno">(1.13)</span></div></div>
+<div class="proof"><p><span class="proof-head">Proof.</span> Write <span class="m">\tau_k=\eps_k+it_k</span>. The evolution operators in <a class="ref" href="#w1-eq-2">(1.2)</a> become <span class="m">e^{-(\eps_1-\eps_2)H}e^{-i(t_1-t_2)H}</span>, and so on. As long as <span class="m">\eps_1&gt;\eps_2&gt;\dots&gt;\eps_n</span>, high-energy states are still exponentially damped, and the <span class="m">t_k</span> only insert phases into sums that already converge absolutely. To turn this into a proof, fix <span class="m">\delta&gt;0</span>. The statement that a local operator has power-law matrix elements means that the smoothed operator <span class="m">\cO_\delta\equiv e^{-\delta H}\cO(0)e^{-\delta H}</span> is bounded. In the region <span class="m">\Re(\tau_k-\tau_{k+1})&gt;2\delta</span> we can write, using <span class="m">H\vac=0</span>,</p>
+<div class="eq" id="w1-eq-14"><div class="md">F=\lvac\cO_{1,\delta}\;e^{-(\tau_1-\tau_2-2\delta)H}\;\cO_{2,\delta}\;e^{-(\tau_2-\tau_3-2\delta)H}\cdots e^{-(\tau_{n-1}-\tau_n-2\delta)H}\;\cO_{n,\delta}\vac .</div><span class="eqno">(1.14)</span></div>
+<p>Each factor <span class="m">e^{-sH}</span> with <span class="m">\Re s&gt;0</span> has norm at most one and depends holomorphically on <span class="m">s</span>. A product of bounded operators, each depending holomorphically on the <span class="m">\tau</span>’s, has holomorphic matrix elements. So <span class="m">F</span> is holomorphic for <span class="m">\Re(\tau_k-\tau_{k+1})&gt;2\delta</span>, and <span class="m">\delta</span> was arbitrary. <span class="qed" title="end of proof">∎</span></p></div>
+<p>Two features of Theorem <a class="ref" href="#w1-thm-5">1.5</a> deserve emphasis. First, the only input was positivity of the energy. Second, the domain <a class="ref" href="#w1-eq-13">(1.13)</a> depends on the ordering: each of the <span class="m">n!</span> pieces of the Euclidean correlator comes with its own domain, and these domains are disjoint. The real Euclidean configurations with <span class="m">\tau_1&gt;\dots&gt;\tau_n</span> lie in the interior of <a class="ref" href="#w1-eq-13">(1.13)</a>. Purely imaginary <span class="m">\tau_k</span>, on the other hand, lie on its boundary, and they are on the boundary of all <span class="m">n!</span> domains at once.</p>
+<h2 id="w1-sec-4"><span class="num">1.4</span> Lorentzian correlators</h2>
+<p>Lorentzian Heisenberg operators evolve with the unitary operator <span class="m">e^{-itH}</span>,</p>
+<div class="eq" id="w1-eq-15"><div class="md">\cO^L(t)=e^{itH}\cO(0)e^{-itH}=\cO^E(\tau=it).</div><span class="eqno">(1.15)</span></div>
+<p>The relation <span class="m">\tau=it</span> is not a convention: it is forced by Schrödinger’s choice of <span class="m">e^{-itH}</span> together with the fact that <span class="m">H</span> is bounded below. A correlator of Lorentzian operators is</p>
+<div class="eq" id="w1-eq-16"><div class="md">\lvac\cO_1^L(t_1)\cdots\cO_n^L(t_n)\vac=\lvac\cO_1(0)\,e^{-i(t_1-t_2)H}\,\cO_2(0)\cdots e^{-i(t_{n-1}-t_n)H}\,\cO_n(0)\vac .</div><span class="eqno">(1.16)</span></div>
+<p>Since <span class="m">e^{-itH}</span> is oscillatory for both signs of <span class="m">t</span>, neither sign is better than the other, and now it is perfectly reasonable to consider <em>any</em> ordering of the operators at <em>any</em> times. A Lorentzian correlator with a fixed operator ordering is called a <strong>Wightman function</strong>. Other familiar correlators are built from them:</p>
+<div class="eq" id="w1-eq-17"><div class="md">\begin{aligned}
+\text{time-ordered:}\quad&amp;\lvac\Tord\{\cO_1(t_1)\cO_2(t_2)\}\vac=\theta(t_{12})\lvac\cO_1(t_1)\cO_2(t_2)\vac\\
+&amp;\hphantom{\lvac\Tord\{\cO_1(t_1)\cO_2(t_2)\}\vac={}}+\theta(t_{21})\lvac\cO_2(t_2)\cO_1(t_1)\vac,\\
+\text{retarded:}\quad&amp;G_R(t_2,t_1)=\theta(t_{21})\lvac[\cO_2(t_2),\cO_1(t_1)]\vac ,
+\end{aligned}</div><span class="eqno">(1.17)</span></div>
+<p>with <span class="m">t_{ij}=t_i-t_j</span>. The retarded correlator computes the linear response of <span class="m">\cO_2</span> to a perturbation of the Hamiltonian by <span class="m">\cO_1</span>. By contrast, a commutator of operators at different Euclidean times does not exist, because one of its two terms is out of Euclidean time order.</p>
+<p>Comparing <a class="ref" href="#w1-eq-16">(1.16)</a> with Theorem <a class="ref" href="#w1-thm-5">1.5</a>, we arrive at the main point of the lecture. Put <span class="m">\tau_k=\eps_k+it_k</span> with <span class="m">\eps_1&gt;\dots&gt;\eps_n</span>, continue the <span class="m">t_k</span> from zero to any real values, which is allowed because we stay inside the domain of holomorphy, and then send <span class="m">\eps_k\to0</span> keeping their order:</p>
+<div class="eq" id="w1-eq-18"><div class="md">\lvac\cO_1^L(t_1)\cdots\cO^L_n(t_n)\vac=\lim_{\eps_1&gt;\dots&gt;\eps_n\to0}\;\lvac\cO_1^E(\eps_1+it_1)\cdots\cO^E_n(\eps_n+it_n)\vac .</div><span class="eqno">(1.18)</span></div>
+<aside class="keyidea"><p><strong>Operator ordering is an <span class="m">i\eps</span> prescription.</strong> The Wightman function <span class="m">\lvac\cO_1(t_1)\cdots\cO_n(t_n)\vac</span> is obtained from the Euclidean correlator by the substitution <span class="m">t_k\to t_k-i\eps_k</span> with <span class="m">\eps_1&gt;\eps_2&gt;\dots&gt;\eps_n</span>. In words: the operators are ordered by the imaginary parts of their times,</p>
+<div class="eq" id="w1-eq-19"><div class="md">\Im t_1&lt;\Im t_2&lt;\dots&lt;\Im t_n\qquad\text{for the ordering }\lvac\cO_1\cO_2\cdots\cO_n\vac .</div><span class="eqno">(1.19)</span></div>
+<p>All <span class="m">n!</span> Wightman functions are boundary values of the Euclidean correlator. They differ only in the direction from which the boundary is approached.</p></aside>
+<figure class="fig" id="w1-fig-w01-tauplane" style="--w:95%"><svg viewBox="0 0 505.96 227.76" role="img" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs></defs><g id="figure_1"><g id="patch_1"><path d="M 0 227.76 
+L 505.96 227.76 
+L 505.96 0 
+L 0 0 
+L 0 227.76 
+z
+" style="fill: none"/></g><g id="axes_1"><g id="patch_2"><path d="M 2.88 209.94 
+L 226.224 209.94 
+L 226.224 23.82 
+L 2.88 23.82 
+L 2.88 209.94 
+z
+" style="fill: none"/></g><g id="patch_3"><path d="M 105.246 205.287 
+L 219.2445 205.287 
+L 219.2445 30.7995 
+L 105.246 30.7995 
+z
+" clip-path="url(#pa47e4ba14d)" style="fill: var(--f-c1); opacity: 0.1"/></g><g id="matplotlib.axis_1"/><g id="matplotlib.axis_2"/><g id="patch_4"><path d="M 2.88 121.533 
+Q 114.552 121.533 225.329573 121.533 
+" style="fill: none; stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/><path d="M 222.129573 119.933 
+L 225.329573 121.533 
+L 222.129573 123.133 
+z
+" style="fill: var(--f-mut); stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/></g><g id="patch_5"><path d="M 105.246 209.94 
+Q 105.246 116.88 105.246 24.714427 
+" style="fill: none; stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/><path d="M 103.646 27.914427 
+L 105.246 24.714427 
+L 106.846 27.914427 
+z
+" style="fill: var(--f-mut); stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/></g><g id="patch_6"><path d="M 7.533 205.287 
+L 105.246 205.287 
+L 105.246 30.7995 
+L 7.533 30.7995 
+z
+" clip-path="url(#pa47e4ba14d)" style="fill: url(#h7da72f40b8); opacity: 0.45"/></g><g id="line2d_1"><path d="M 105.246 121.533 
+L 219.2445 121.533 
+" clip-path="url(#pa47e4ba14d)" style="fill: none; stroke: var(--f-c1); stroke-width: 2.2"/></g><g id="line2d_2"><path d="M 161.082 121.533 
+L 161.082 58.7175 
+L 106.6419 58.7175 
+" clip-path="url(#pa47e4ba14d)" style="fill: none; stroke: var(--f-ink); stroke-width: 1.3; stroke-linecap: round"/></g><g id="text_1"><g style="fill: var(--f-ink)" transform="translate(226.224 124.593) scale(0.1 -0.1)"><defs><path id="LMRoman8-Regular-67" transform="scale(0.015625)"/><path id="Cmr10-69" d="M 213 0 
+L 213 225 
+Q 872 225 872 428 
+L 872 3944 
+Q 872 4147 213 4147 
+L 213 4372 
+L 2222 4372 
+Q 2581 4372 2976 4242 
+Q 3372 4113 3637 3847 
+Q 3903 3581 3903 3213 
+Q 3903 2944 3742 2733 
+Q 3581 2522 3329 2380 
+Q 3078 2238 2816 2175 
+Q 3103 2075 3318 1856 
+Q 3534 1638 3578 1356 
+L 3669 788 
+Q 3731 403 3800 214 
+Q 3869 25 4103 25 
+Q 4303 25 4401 211 
+Q 4500 397 4500 616 
+Q 4500 638 4520 655 
+Q 4541 672 4563 672 
+L 4622 672 
+Q 4684 672 4684 588 
+Q 4684 413 4615 245 
+Q 4547 78 4417 -31 
+Q 4288 -141 4109 -141 
+Q 3647 -141 3314 89 
+Q 2981 319 2981 763 
+L 2981 1331 
+Q 2981 1650 2759 1878 
+Q 2538 2106 2216 2106 
+L 1447 2106 
+L 1447 428 
+Q 1447 225 2106 225 
+L 2106 0 
+L 213 0 
+z
+M 1447 2272 
+L 2131 2272 
+Q 2663 2272 2941 2486 
+Q 3219 2700 3219 3213 
+Q 3219 3722 2944 3934 
+Q 2669 4147 2131 4147 
+L 1772 4147 
+Q 1656 4147 1592 4137 
+Q 1528 4128 1487 4083 
+Q 1447 4038 1447 3944 
+L 1447 2272 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-82" d="M 1594 -72 
+Q 1203 -72 876 133 
+Q 550 338 364 680 
+Q 178 1022 178 1403 
+Q 178 1778 348 2115 
+Q 519 2453 823 2661 
+Q 1128 2869 1503 2869 
+Q 1797 2869 2014 2770 
+Q 2231 2672 2372 2497 
+Q 2513 2322 2584 2084 
+Q 2656 1847 2656 1563 
+Q 2656 1478 2591 1478 
+L 738 1478 
+L 738 1409 
+Q 738 878 952 497 
+Q 1166 116 1650 116 
+Q 1847 116 2014 203 
+Q 2181 291 2304 447 
+Q 2428 603 2472 781 
+Q 2478 803 2495 820 
+Q 2513 838 2534 838 
+L 2591 838 
+Q 2656 838 2656 756 
+Q 2566 394 2266 161 
+Q 1966 -72 1594 -72 
+z
+M 744 1638 
+L 2203 1638 
+Q 2203 1878 2136 2125 
+Q 2069 2372 1912 2536 
+Q 1756 2700 1503 2700 
+Q 1141 2700 942 2361 
+Q 744 2022 744 1638 
+z
+" transform="scale(0.015625)"/><path id="Cmmi10-2b" d="M 997 97 
+Q 997 141 1006 166 
+L 1678 2363 
+L 1100 2363 
+Q 866 2363 662 2216 
+Q 459 2069 325 1844 
+Q 313 1819 288 1819 
+L 213 1819 
+Q 153 1819 153 1881 
+Q 153 1894 166 1919 
+Q 375 2275 614 2517 
+Q 853 2759 1153 2759 
+L 3116 2759 
+Q 3184 2759 3231 2712 
+Q 3278 2666 3278 2597 
+Q 3278 2503 3211 2433 
+Q 3144 2363 3047 2363 
+L 1888 2363 
+L 1459 153 
+Q 1434 50 1365 -17 
+Q 1297 -84 1191 -84 
+Q 1109 -84 1053 -32 
+Q 997 19 997 97 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#LMRoman8-Regular-67" transform="translate(0 0.6875)"/><use xlink:href="#LMRoman8-Regular-67" transform="translate(35.399963 0.6875)"/><use xlink:href="#Cmr10-69" transform="translate(70.799927 0.6875)"/><use xlink:href="#Cmr10-82" transform="translate(144.383911 0.6875)"/><use xlink:href="#Cmmi10-2b" transform="translate(205.435724 0.6875)"/></g></g><g id="text_2"><g style="fill: var(--f-ink)" transform="translate(88.546 22.67) scale(0.1 -0.1)"><defs><path id="Cmr10-79" d="M 166 0 
+L 166 225 
+Q 856 225 856 428 
+L 856 3944 
+Q 856 4147 166 4147 
+L 166 4372 
+L 2144 4372 
+L 2144 4147 
+Q 1453 4147 1453 3944 
+L 1453 428 
+Q 1453 225 2144 225 
+L 2144 0 
+L 166 0 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-38" d="M 191 0 
+L 191 225 
+Q 409 225 550 259 
+Q 691 294 691 428 
+L 691 2175 
+Q 691 2347 639 2423 
+Q 588 2500 491 2517 
+Q 394 2534 191 2534 
+L 191 2759 
+L 1119 2828 
+L 1119 2203 
+Q 1247 2478 1498 2653 
+Q 1750 2828 2047 2828 
+Q 2784 2828 2913 2228 
+Q 3041 2497 3287 2662 
+Q 3534 2828 3828 2828 
+Q 4119 2828 4317 2734 
+Q 4516 2641 4616 2448 
+Q 4716 2256 4716 1966 
+L 4716 428 
+Q 4716 294 4858 259 
+Q 5000 225 5216 225 
+L 5216 0 
+L 3750 0 
+L 3750 225 
+Q 3969 225 4109 259 
+Q 4250 294 4250 428 
+L 4250 1947 
+Q 4250 2269 4159 2466 
+Q 4069 2663 3788 2663 
+Q 3419 2663 3178 2366 
+Q 2938 2069 2938 1691 
+L 2938 428 
+Q 2938 294 3078 259 
+Q 3219 225 3438 225 
+L 3438 0 
+L 1972 0 
+L 1972 225 
+Q 2191 225 2331 259 
+Q 2472 294 2472 428 
+L 2472 1947 
+Q 2472 2259 2381 2461 
+Q 2291 2663 2009 2663 
+Q 1638 2663 1398 2366 
+Q 1159 2069 1159 1691 
+L 1159 428 
+Q 1159 294 1300 259 
+Q 1441 225 1656 225 
+L 1656 0 
+L 191 0 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-29" d="M 481 850 
+Q 428 850 393 890 
+Q 359 931 359 978 
+Q 359 1031 393 1068 
+Q 428 1106 481 1106 
+L 4500 1106 
+Q 4547 1106 4581 1068 
+Q 4616 1031 4616 978 
+Q 4616 931 4581 890 
+Q 4547 850 4500 850 
+L 481 850 
+z
+M 481 2094 
+Q 428 2094 393 2131 
+Q 359 2169 359 2222 
+Q 359 2269 393 2309 
+Q 428 2350 481 2350 
+L 4500 2350 
+Q 4547 2350 4581 2309 
+Q 4616 2269 4616 2222 
+Q 4616 2169 4581 2131 
+Q 4547 2094 4500 2094 
+L 481 2094 
+z
+" transform="scale(0.015625)"/><path id="Cmmi10-30" d="M 397 519 
+Q 397 613 416 697 
+L 878 2534 
+L 206 2534 
+Q 141 2534 141 2619 
+Q 166 2759 225 2759 
+L 934 2759 
+L 1191 3803 
+Q 1216 3888 1291 3947 
+Q 1366 4006 1459 4006 
+Q 1541 4006 1595 3957 
+Q 1650 3909 1650 3828 
+Q 1650 3809 1648 3798 
+Q 1647 3788 1644 3775 
+L 1388 2759 
+L 2047 2759 
+Q 2113 2759 2113 2675 
+Q 2109 2659 2100 2621 
+Q 2091 2584 2075 2559 
+Q 2059 2534 2028 2534 
+L 1331 2534 
+L 872 684 
+Q 825 503 825 372 
+Q 825 97 1013 97 
+Q 1294 97 1511 361 
+Q 1728 625 1844 941 
+Q 1869 978 1894 978 
+L 1972 978 
+Q 1997 978 2012 961 
+Q 2028 944 2028 922 
+Q 2028 909 2022 903 
+Q 1881 516 1612 222 
+Q 1344 -72 997 -72 
+Q 744 -72 570 93 
+Q 397 259 397 519 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmr10-79" transform="translate(0 0.6875)"/><use xlink:href="#Cmr10-38" transform="translate(36.083984 0.6875)"/><use xlink:href="#Cmmi10-2b" transform="translate(136.051813 0.6875)"/><use xlink:href="#Cmr10-29" transform="translate(199.753042 0.6875)"/><use xlink:href="#Cmmi10-30" transform="translate(297.438647 0.6875)"/></g><g style="fill: var(--f-ink)" transform="translate(105.246 22.32) scale(0.1 -0.1)"/></g><g id="text_3"><g style="fill: var(--f-ink)" transform="translate(156.856641 134.3706) scale(0.09 -0.09)"><defs><path id="LMRoman8-Regular-31" d="M 4429 1664 
+L 4230 1664 
+C 4064 704 3930 211 2778 211 
+L 1824 211 
+C 1530 211 1517 256 1517 474 
+L 1517 2157 
+L 2138 2157 
+C 2771 2157 2861 1965 2861 1408 
+L 3059 1408 
+L 3059 3117 
+L 2861 3117 
+C 2861 2560 2771 2368 2138 2368 
+L 1517 2368 
+L 1517 3878 
+C 1517 4096 1530 4141 1824 4141 
+L 2733 4141 
+C 3795 4141 3930 3757 4045 2899 
+L 4243 2899 
+L 4058 4352 
+L 282 4352 
+L 282 4141 
+L 422 4141 
+C 915 4141 928 4070 928 3834 
+L 928 518 
+C 928 282 915 211 422 211 
+L 282 211 
+L 282 0 
+L 4147 0 
+L 4429 1664 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-6d" d="M 3597 0 
+L 3597 211 
+C 3162 211 3110 256 3110 570 
+L 3110 2822 
+L 2138 2752 
+L 2138 2541 
+C 2573 2541 2624 2496 2624 2182 
+L 2624 1069 
+C 2624 518 2291 115 1811 115 
+C 1261 115 1235 390 1235 710 
+L 1235 2822 
+L 262 2752 
+L 262 2541 
+C 749 2541 749 2522 749 1952 
+L 749 992 
+C 749 531 749 -64 1773 -64 
+C 2374 -64 2605 397 2637 454 
+L 2643 454 
+L 2643 -64 
+L 3597 0 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-2b" d="M 2822 768 
+C 2822 845 2739 845 2720 845 
+C 2675 845 2643 838 2624 774 
+C 2579 640 2400 134 1760 134 
+C 1363 134 794 442 794 1389 
+C 794 2310 1267 2656 1734 2656 
+C 1792 2656 2131 2656 2355 2541 
+C 2176 2483 2150 2336 2150 2259 
+C 2150 2086 2272 1958 2451 1958 
+C 2618 1958 2752 2074 2752 2266 
+C 2752 2662 2317 2854 1715 2854 
+C 826 2854 224 2144 224 1382 
+C 224 570 890 -64 1696 -64 
+C 2598 -64 2822 691 2822 768 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-48" d="M 1709 0 
+L 1709 211 
+C 1299 211 1222 211 1222 499 
+L 1222 4442 
+L 269 4371 
+L 269 4160 
+C 704 4160 755 4115 755 3802 
+L 755 499 
+C 755 211 678 211 269 211 
+L 269 0 
+C 518 19 877 19 986 19 
+C 1114 19 1459 19 1709 0 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-42" d="M 1664 0 
+L 1664 211 
+C 1248 211 1222 243 1222 493 
+L 1222 2822 
+L 288 2752 
+L 288 2541 
+C 698 2541 755 2502 755 2189 
+L 755 499 
+C 755 211 678 211 269 211 
+L 269 0 
+C 518 19 877 19 973 19 
+C 1056 19 1440 19 1664 0 
+z
+M 1299 3853 
+C 1299 4064 1133 4211 947 4211 
+C 762 4211 595 4064 595 3853 
+C 595 3667 742 3501 947 3501 
+C 1146 3501 1299 3667 1299 3853 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-2f" d="M 3546 0 
+L 3546 211 
+C 3110 211 3059 256 3059 570 
+L 3059 4442 
+L 2106 4371 
+L 2106 4160 
+C 2541 4160 2592 4115 2592 3802 
+L 2592 2451 
+C 2368 2694 2067 2822 1734 2822 
+C 934 2822 224 2202 224 1376 
+C 224 589 864 -64 1670 -64 
+C 2048 -64 2362 115 2573 339 
+L 2573 -64 
+L 3546 0 
+z
+M 2573 794 
+C 2573 678 2573 653 2477 525 
+C 2298 269 2003 115 1702 115 
+C 1408 115 1152 269 998 506 
+C 826 755 794 1069 794 1370 
+C 794 1741 851 2003 998 2227 
+C 1152 2464 1440 2643 1766 2643 
+C 2074 2643 2381 2490 2573 2157 
+L 2573 794 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-32" d="M 2822 768 
+C 2822 794 2803 858 2720 858 
+C 2650 858 2637 813 2624 774 
+C 2394 154 1843 134 1728 134 
+C 1440 134 1146 269 954 563 
+C 762 858 762 1267 762 1459 
+L 2643 1459 
+C 2784 1459 2822 1459 2822 1606 
+C 2822 2176 2509 2854 1606 2854 
+C 813 2854 192 2195 192 1402 
+C 192 576 883 -64 1690 -64 
+C 2502 -64 2822 621 2822 768 
+z
+M 2387 1626 
+L 768 1626 
+C 826 2522 1370 2675 1606 2675 
+C 2355 2675 2381 1773 2387 1626 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-1c" d="M 3290 576 
+L 3290 928 
+L 3091 928 
+L 3091 576 
+C 3091 314 2995 211 2861 211 
+C 2624 211 2624 506 2624 576 
+L 2624 1907 
+C 2624 2534 2016 2854 1434 2854 
+C 902 2854 429 2650 429 2227 
+C 429 2035 563 1920 730 1920 
+C 909 1920 1030 2048 1030 2221 
+C 1030 2374 934 2483 794 2515 
+C 1030 2675 1376 2675 1421 2675 
+C 1779 2675 2138 2426 2138 1901 
+L 2138 1702 
+C 1766 1683 1338 1664 890 1478 
+C 326 1235 218 864 218 653 
+C 218 102 864 -64 1306 -64 
+C 1773 -64 2061 198 2202 454 
+C 2234 211 2400 -32 2682 -32 
+C 2746 -32 3290 -6 3290 576 
+z
+M 2138 902 
+C 2138 282 1613 115 1357 115 
+C 1024 115 742 339 742 646 
+C 742 1069 1139 1504 2138 1536 
+L 2138 902 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-4d" d="M 3597 0 
+L 3597 211 
+C 3187 211 3110 211 3110 499 
+L 3110 1939 
+C 3110 2477 2867 2822 2195 2822 
+C 1562 2822 1274 2362 1197 2208 
+L 1190 2208 
+L 1190 2822 
+L 262 2752 
+L 262 2541 
+C 698 2541 749 2496 749 2182 
+L 749 499 
+C 749 211 672 211 262 211 
+L 262 0 
+C 538 19 819 19 992 19 
+C 1178 19 1446 19 1722 0 
+L 1722 211 
+C 1312 211 1235 211 1235 499 
+L 1235 1658 
+C 1235 2330 1747 2643 2138 2643 
+C 2528 2643 2624 2368 2624 1965 
+L 2624 499 
+C 2624 211 2547 211 2138 211 
+L 2138 0 
+C 2413 19 2694 19 2867 19 
+C 3053 19 3322 19 3597 0 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#LMRoman8-Regular-31"/><use xlink:href="#LMRoman8-Regular-6d" transform="translate(72.296875 0)"/><use xlink:href="#LMRoman8-Regular-2b" transform="translate(131.296875 0)"/><use xlink:href="#LMRoman8-Regular-48" transform="translate(178.5 0)"/><use xlink:href="#LMRoman8-Regular-42" transform="translate(208 0)"/><use xlink:href="#LMRoman8-Regular-2f" transform="translate(237.5 0)"/><use xlink:href="#LMRoman8-Regular-32" transform="translate(296.5 0)"/><use xlink:href="#LMRoman8-Regular-1c" transform="translate(343.703125 0)"/><use xlink:href="#LMRoman8-Regular-4d" transform="translate(396.796875 0)"/></g></g><g id="text_4"><g style="fill: var(--f-ink)" transform="translate(146.956922 177.049219) scale(0.09 -0.09)"><defs><path id="LMRoman8-Regular-3f" d="M 3597 0 
+L 3597 211 
+C 3187 211 3110 211 3110 499 
+L 3110 1939 
+C 3110 2477 2867 2822 2195 2822 
+C 1632 2822 1338 2464 1222 2259 
+L 1216 2259 
+L 1216 4442 
+L 262 4371 
+L 262 4160 
+C 698 4160 749 4115 749 3802 
+L 749 499 
+C 749 211 672 211 262 211 
+L 262 0 
+C 538 19 819 19 992 19 
+C 1178 19 1446 19 1722 0 
+L 1722 211 
+C 1312 211 1235 211 1235 499 
+L 1235 1658 
+C 1235 2330 1747 2643 2138 2643 
+C 2528 2643 2624 2368 2624 1965 
+L 2624 499 
+C 2624 211 2547 211 2138 211 
+L 2138 0 
+C 2413 19 2694 19 2867 19 
+C 3053 19 3322 19 3597 0 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-51" d="M 3200 1363 
+C 3200 2163 2541 2854 1696 2854 
+C 851 2854 192 2163 192 1363 
+C 192 563 877 -64 1696 -64 
+C 2522 -64 3200 563 3200 1363 
+z
+M 2630 1421 
+C 2630 1126 2618 774 2438 506 
+C 2266 250 1978 134 1696 134 
+C 1350 134 1082 301 941 525 
+C 781 787 762 1101 762 1421 
+C 762 1664 762 2048 960 2323 
+C 1126 2547 1395 2675 1696 2675 
+C 2029 2675 2304 2515 2451 2291 
+C 2624 2022 2630 1677 2630 1421 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-4b" d="M 5485 0 
+L 5485 211 
+C 5075 211 4998 211 4998 499 
+L 4998 1939 
+C 4998 2458 4774 2822 4077 2822 
+C 3488 2822 3194 2419 3091 2234 
+C 2976 2694 2611 2822 2195 2822 
+C 1574 2822 1280 2381 1197 2208 
+L 1190 2208 
+L 1190 2822 
+L 262 2752 
+L 262 2541 
+C 698 2541 749 2496 749 2182 
+L 749 499 
+C 749 211 672 211 262 211 
+L 262 0 
+C 538 19 819 19 992 19 
+C 1178 19 1446 19 1722 0 
+L 1722 211 
+C 1312 211 1235 211 1235 499 
+L 1235 1658 
+C 1235 2330 1741 2643 2144 2643 
+C 2560 2643 2630 2317 2630 1965 
+L 2630 499 
+C 2630 211 2554 211 2144 211 
+L 2144 0 
+C 2419 19 2701 19 2874 19 
+C 3059 19 3328 19 3603 0 
+L 3603 211 
+C 3194 211 3117 211 3117 499 
+L 3117 1658 
+C 3117 2330 3622 2643 4026 2643 
+C 4442 2643 4512 2317 4512 1965 
+L 4512 499 
+C 4512 211 4435 211 4026 211 
+L 4026 0 
+C 4301 19 4582 19 4755 19 
+C 4941 19 5210 19 5485 0 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-60" d="M 2458 2419 
+C 2458 2643 2253 2822 1971 2822 
+C 1555 2822 1274 2509 1139 2150 
+L 1133 2150 
+L 1133 2822 
+L 224 2752 
+L 224 2541 
+C 659 2541 710 2496 710 2182 
+L 710 499 
+C 710 211 634 211 224 211 
+L 224 0 
+C 474 19 826 19 979 19 
+C 1357 19 1370 19 1786 0 
+L 1786 211 
+L 1658 211 
+C 1190 211 1178 282 1178 512 
+L 1178 1459 
+C 1178 1939 1376 2630 1990 2643 
+C 1952 2618 1888 2566 1888 2419 
+C 1888 2221 2042 2131 2170 2131 
+C 2323 2131 2458 2234 2458 2419 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-54" d="M 3546 1382 
+C 3546 2182 2899 2822 2125 2822 
+C 1875 2822 1504 2758 1178 2426 
+L 1178 2822 
+L 224 2752 
+L 224 2541 
+C 678 2541 710 2502 710 2234 
+L 710 -742 
+C 710 -1030 634 -1030 224 -1030 
+L 224 -1242 
+C 499 -1222 781 -1222 954 -1222 
+C 1139 -1222 1408 -1222 1683 -1242 
+L 1683 -1030 
+C 1274 -1030 1197 -1030 1197 -742 
+L 1197 314 
+C 1498 -13 1824 -64 2029 -64 
+C 2842 -64 3546 563 3546 1382 
+z
+M 2976 1382 
+C 2976 646 2515 115 1997 115 
+C 1773 115 1478 211 1274 531 
+C 1197 640 1197 646 1197 768 
+L 1197 2131 
+C 1344 2387 1664 2624 2067 2624 
+C 2560 2624 2976 2080 2976 1382 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#LMRoman8-Regular-3f"/><use xlink:href="#LMRoman8-Regular-51" transform="translate(59 0)"/><use xlink:href="#LMRoman8-Regular-48" transform="translate(112.09375 0)"/><use xlink:href="#LMRoman8-Regular-51" transform="translate(141.59375 0)"/><use xlink:href="#LMRoman8-Regular-4b" transform="translate(194.6875 0)"/><use xlink:href="#LMRoman8-Regular-51" transform="translate(283.1875 0)"/><use xlink:href="#LMRoman8-Regular-60" transform="translate(336.28125 0)"/><use xlink:href="#LMRoman8-Regular-54" transform="translate(377.6875 0)"/><use xlink:href="#LMRoman8-Regular-3f" transform="translate(436.6875 0)"/><use xlink:href="#LMRoman8-Regular-42" transform="translate(495.6875 0)"/><use xlink:href="#LMRoman8-Regular-2b" transform="translate(525.1875 0)"/></g><g style="fill: var(--f-ink)" transform="translate(157.0995 187.849781) scale(0.09 -0.09)"><defs><path id="Cmmi10-6b" d="M 531 -128 
+Q 531 -47 616 -6 
+L 4013 1600 
+L 594 3219 
+Q 531 3238 531 3328 
+Q 531 3372 567 3414 
+Q 603 3456 659 3456 
+Q 672 3456 709 3444 
+L 4384 1709 
+Q 4441 1681 4441 1600 
+Q 4441 1516 4366 1484 
+L 709 -244 
+Q 672 -256 659 -256 
+Q 603 -256 567 -214 
+Q 531 -172 531 -128 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-28" d="M 1600 -141 
+Q 816 -141 533 504 
+Q 250 1150 250 2041 
+Q 250 2597 351 3087 
+Q 453 3578 754 3920 
+Q 1056 4263 1600 4263 
+Q 2022 4263 2290 4056 
+Q 2559 3850 2700 3523 
+Q 2841 3197 2892 2823 
+Q 2944 2450 2944 2041 
+Q 2944 1491 2842 1011 
+Q 2741 531 2444 195 
+Q 2147 -141 1600 -141 
+z
+M 1600 25 
+Q 1956 25 2131 390 
+Q 2306 756 2347 1200 
+Q 2388 1644 2388 2144 
+Q 2388 2625 2347 3031 
+Q 2306 3438 2132 3767 
+Q 1959 4097 1600 4097 
+Q 1238 4097 1063 3765 
+Q 888 3434 847 3029 
+Q 806 2625 806 2144 
+Q 806 1788 823 1472 
+Q 841 1156 916 820 
+Q 991 484 1158 254 
+Q 1325 25 1600 25 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmr10-69" transform="translate(0 0.6875)"/><use xlink:href="#Cmr10-82" transform="translate(73.583984 0.6875)"/><use xlink:href="#Cmmi10-2b" transform="translate(134.635798 0.6875)"/><use xlink:href="#Cmmi10-6b" transform="translate(198.337027 0.6875)"/><use xlink:href="#Cmr10-28" transform="translate(296.022631 0.6875)"/></g></g><g id="text_5"><g id="patch_7"><path d="M 35.266359 192.075 
+L 72.859641 192.075 
+L 72.859641 167.316 
+L 35.266359 167.316 
+z
+" style="fill: var(--f-bg)"/></g><g style="fill: var(--f-ink)" transform="translate(43.173 177) scale(0.09 -0.09)"><defs><path id="LMRoman8-Regular-69" d="M 2259 800 
+L 2259 1158 
+L 2061 1158 
+L 2061 813 
+C 2061 371 1862 134 1619 134 
+C 1190 134 1190 685 1190 787 
+L 1190 2547 
+L 2144 2547 
+L 2144 2758 
+L 1190 2758 
+L 1190 3936 
+L 992 3936 
+C 986 3354 723 2746 128 2726 
+L 128 2547 
+L 704 2547 
+L 704 800 
+C 704 51 1280 -64 1574 -64 
+C 2003 -64 2259 320 2259 800 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#LMRoman8-Regular-51"/><use xlink:href="#LMRoman8-Regular-69" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-3f" transform="translate(94.390625 0)"/><use xlink:href="#LMRoman8-Regular-32" transform="translate(153.390625 0)"/><use xlink:href="#LMRoman8-Regular-60" transform="translate(200.59375 0)"/></g><g style="fill: var(--f-ink)" transform="translate(36.796359 187.8) scale(0.09 -0.09)"><defs><path id="LMRoman8-Regular-3b" d="M 3296 2566 
+C 3296 2675 3213 2893 2931 2893 
+C 2822 2893 2515 2867 2221 2598 
+C 2061 2714 1811 2822 1510 2822 
+C 877 2822 410 2381 410 1882 
+C 410 1581 576 1357 710 1229 
+C 570 1069 518 864 518 710 
+C 518 448 646 250 787 141 
+C 454 51 192 -198 192 -493 
+C 192 -954 851 -1312 1696 -1312 
+C 2496 -1312 3200 -986 3200 -480 
+C 3200 -134 2995 134 2784 243 
+C 2406 442 2093 442 1466 442 
+L 1107 442 
+C 909 461 749 634 749 864 
+C 749 1018 787 1075 832 1133 
+C 1101 973 1350 941 1504 941 
+C 2138 941 2605 1382 2605 1882 
+C 2605 2125 2496 2330 2342 2496 
+C 2432 2573 2643 2707 2957 2714 
+C 2931 2694 2899 2662 2899 2560 
+C 2899 2445 2982 2362 3098 2362 
+C 3187 2362 3296 2419 3296 2566 
+z
+M 2099 1882 
+C 2099 1645 2067 1478 1971 1350 
+C 1830 1171 1626 1126 1510 1126 
+C 915 1126 915 1741 915 1882 
+C 915 2118 947 2285 1043 2413 
+C 1152 2560 1331 2637 1504 2637 
+C 2099 2637 2099 2022 2099 1882 
+z
+M 2822 -486 
+C 2822 -832 2330 -1126 1696 -1126 
+C 1056 -1126 570 -832 570 -486 
+C 570 -352 672 26 1197 26 
+L 1811 26 
+C 1984 26 2822 26 2822 -486 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#LMRoman8-Regular-51"/><use xlink:href="#LMRoman8-Regular-60" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-2f" transform="translate(94.5 0)"/><use xlink:href="#LMRoman8-Regular-32" transform="translate(153.5 0)"/><use xlink:href="#LMRoman8-Regular-60" transform="translate(200.703125 0)"/><use xlink:href="#LMRoman8-Regular-42" transform="translate(242.109375 0)"/><use xlink:href="#LMRoman8-Regular-4d" transform="translate(271.609375 0)"/><use xlink:href="#LMRoman8-Regular-3b" transform="translate(330.609375 0)"/></g></g><g id="text_6"><g id="patch_8"><path d="M 35.5824 65.7825 
+L 101.1924 65.7825 
+L 101.1924 51.6525 
+L 35.5824 51.6525 
+z
+" style="fill: var(--f-bg)"/></g><g style="fill: var(--f-ink)" transform="translate(37.1124 62.0025) scale(0.09 -0.09)"><defs><path id="Cmex10-61" d="M 2272 -7347 
+L 641 -3634 
+Q 628 -3616 628 -3584 
+Q 628 -3553 641 -3541 
+L 2272 178 
+Q 2303 256 2388 256 
+Q 2434 256 2475 215 
+Q 2516 175 2516 128 
+Q 2516 97 2509 84 
+L 897 -3584 
+L 2509 -7250 
+Q 2516 -7263 2516 -7297 
+Q 2516 -7344 2475 -7384 
+Q 2434 -7425 2388 -7425 
+Q 2306 -7425 2272 -7347 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-c" d="M 494 0 
+L 281 1063 
+L 469 1063 
+Q 503 878 531 736 
+Q 559 594 604 536 
+Q 650 478 750 459 
+Q 850 441 1081 441 
+L 1472 441 
+Q 1378 803 1004 1386 
+Q 631 1969 495 2233 
+Q 359 2497 359 2913 
+Q 359 3397 646 3761 
+Q 934 4125 1389 4319 
+Q 1844 4513 2309 4513 
+Q 2772 4513 3226 4319 
+Q 3681 4125 3968 3758 
+Q 4256 3391 4256 2913 
+Q 4256 2588 4137 2300 
+Q 4019 2013 3834 1725 
+Q 3650 1438 3436 1084 
+Q 3222 731 3144 441 
+L 3531 441 
+Q 3766 441 3869 459 
+Q 3972 478 4015 536 
+Q 4059 594 4086 736 
+Q 4113 878 4147 1063 
+L 4331 1063 
+L 4122 0 
+L 2988 0 
+Q 2925 0 2925 84 
+Q 2925 409 3004 721 
+Q 3084 1034 3240 1478 
+Q 3397 1922 3484 2261 
+Q 3572 2600 3572 2913 
+Q 3572 3297 3422 3625 
+Q 3272 3953 2984 4150 
+Q 2697 4347 2309 4347 
+Q 1725 4347 1384 3930 
+Q 1044 3513 1044 2913 
+Q 1047 2584 1122 2293 
+Q 1197 2003 1364 1518 
+Q 1531 1034 1611 721 
+Q 1691 409 1691 84 
+Q 1691 0 1625 0 
+L 494 0 
+z
+" transform="scale(0.015625)"/><path id="Cmsy10-2f" d="M 763 -1484 
+L 763 4684 
+Q 763 4734 800 4767 
+Q 838 4800 891 4800 
+Q 938 4800 978 4767 
+Q 1019 4734 1019 4684 
+L 1019 -1484 
+Q 1019 -1534 978 -1567 
+Q 938 -1600 891 -1600 
+Q 838 -1600 800 -1567 
+Q 763 -1534 763 -1484 
+z
+" transform="scale(0.015625)"/><path id="Cmsy10-2e" d="M 1863 -141 
+Q 1159 -141 762 357 
+Q 366 856 366 1581 
+Q 366 2528 991 3366 
+Q 1138 3559 1419 3828 
+Q 1700 4097 1990 4294 
+Q 2281 4491 2484 4513 
+L 2516 4513 
+Q 2559 4491 2559 4459 
+Q 2559 4434 2534 4397 
+Q 2497 4350 2214 4150 
+Q 1931 3950 1900 3922 
+Q 1606 3666 1394 3353 
+Q 1172 3022 1053 2637 
+Q 934 2253 934 1850 
+Q 934 1422 1092 1051 
+Q 1250 681 1567 459 
+Q 1884 238 2322 238 
+Q 2781 238 3173 470 
+Q 3566 703 3834 1078 
+Q 4103 1453 4253 1914 
+Q 4403 2375 4403 2809 
+Q 4403 3159 4298 3457 
+Q 4194 3756 3969 3945 
+Q 3744 4134 3397 4134 
+Q 3256 4134 3128 4078 
+Q 2919 3966 2730 3673 
+Q 2541 3381 2413 3072 
+Q 2347 2959 2203 2875 
+Q 2059 2791 1925 2778 
+L 1894 2778 
+Q 1881 2784 1865 2796 
+Q 1850 2809 1850 2828 
+Q 1850 2841 1856 2859 
+Q 2144 3581 2644 4006 
+Q 2913 4238 3209 4375 
+Q 3506 4513 3822 4513 
+L 3859 4513 
+Q 4247 4513 4494 4313 
+Q 4741 4113 4856 3786 
+Q 4972 3459 4972 3084 
+Q 4972 2669 4861 2269 
+Q 4750 1869 4545 1519 
+Q 4341 1169 4044 872 
+Q 3741 575 3398 350 
+Q 3056 125 2668 -8 
+Q 2281 -141 1894 -141 
+L 1863 -141 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-77" d="M 1984 -1588 
+Q 1628 -1306 1370 -942 
+Q 1113 -578 948 -165 
+Q 784 247 703 697 
+Q 622 1147 622 1600 
+Q 622 2059 703 2509 
+Q 784 2959 951 3375 
+Q 1119 3791 1378 4153 
+Q 1638 4516 1984 4788 
+Q 1984 4800 2016 4800 
+L 2075 4800 
+Q 2094 4800 2109 4783 
+Q 2125 4766 2125 4744 
+Q 2125 4716 2113 4703 
+Q 1800 4397 1592 4047 
+Q 1384 3697 1257 3301 
+Q 1131 2906 1075 2482 
+Q 1019 2059 1019 1600 
+Q 1019 -434 2106 -1491 
+Q 2125 -1509 2125 -1544 
+Q 2125 -1559 2108 -1579 
+Q 2091 -1600 2075 -1600 
+L 2016 -1600 
+Q 1984 -1600 1984 -1588 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-44" d="M 416 -1600 
+Q 359 -1600 359 -1544 
+Q 359 -1516 372 -1503 
+Q 1466 -434 1466 1600 
+Q 1466 3634 384 4691 
+Q 359 4706 359 4744 
+Q 359 4766 376 4783 
+Q 394 4800 416 4800 
+L 475 4800 
+Q 494 4800 506 4788 
+Q 966 4425 1272 3906 
+Q 1578 3388 1720 2800 
+Q 1863 2213 1863 1600 
+Q 1863 1147 1786 708 
+Q 1709 269 1542 -157 
+Q 1375 -584 1119 -945 
+Q 863 -1306 506 -1588 
+Q 494 -1600 475 -1600 
+L 416 -1600 
+z
+" transform="scale(0.015625)"/><path id="Cmex10-40" d="M 500 -7297 
+Q 500 -7263 513 -7250 
+L 2119 -3584 
+L 513 84 
+Q 500 97 500 128 
+Q 500 175 537 215 
+Q 575 256 628 256 
+Q 703 256 750 178 
+L 2381 -3541 
+Q 2388 -3553 2388 -3584 
+Q 2388 -3616 2381 -3634 
+L 750 -7347 
+Q 700 -7425 628 -7425 
+Q 575 -7425 537 -7384 
+Q 500 -7344 500 -7297 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmex10-61" transform="translate(0 94)"/><use xlink:href="#Cmr10-c" transform="translate(47.216797 0.658854)"/><use xlink:href="#Cmsy10-2f" transform="translate(119.433594 0.658854)"/><use xlink:href="#Cmsy10-2e" transform="translate(147.119141 0.658854)"/><use xlink:href="#Cmr10-77" transform="translate(226.708984 0.658854)"/><use xlink:href="#Cmmi10-30" transform="translate(265.527344 0.658854)"/><use xlink:href="#Cmr10-44" transform="translate(301.611328 0.658854)"/><use xlink:href="#Cmsy10-2e" transform="translate(340.429688 0.658854)"/><use xlink:href="#Cmr10-77" transform="translate(420.019531 0.658854)"/><use xlink:href="#Cmr10-28" transform="translate(458.837891 0.658854)"/><use xlink:href="#Cmr10-44" transform="translate(508.837891 0.658854)"/><use xlink:href="#Cmsy10-2f" transform="translate(547.65625 0.658854)"/><use xlink:href="#Cmr10-c" transform="translate(575.341797 0.658854)"/><use xlink:href="#Cmex10-40" transform="translate(647.558594 94)"/></g></g><g id="text_7"><g style="fill: var(--f-ink)" transform="translate(123.6996 51.3879) scale(0.09 -0.09)"><defs><path id="Cmmi10-36" d="M 788 903 
+Q 788 688 866 503 
+Q 944 319 1101 208 
+Q 1259 97 1472 97 
+Q 1616 97 1778 159 
+Q 1941 222 2080 297 
+Q 2219 372 2222 372 
+Q 2256 372 2276 333 
+Q 2297 294 2297 256 
+Q 2297 222 2278 213 
+Q 1878 -72 1466 -72 
+Q 1128 -72 856 86 
+Q 584 244 436 525 
+Q 288 806 288 1141 
+Q 288 1472 422 1770 
+Q 556 2069 793 2291 
+Q 1031 2513 1331 2636 
+Q 1631 2759 1959 2759 
+L 2322 2759 
+Q 2419 2759 2419 2663 
+Q 2419 2609 2383 2571 
+Q 2347 2534 2297 2534 
+L 1947 2534 
+Q 1691 2534 1483 2421 
+Q 1275 2309 1134 2109 
+Q 994 1909 916 1656 
+L 2047 1656 
+Q 2091 1656 2117 1629 
+Q 2144 1603 2144 1563 
+Q 2144 1509 2109 1471 
+Q 2075 1434 2022 1434 
+L 856 1434 
+Q 788 1103 788 903 
+z
+" transform="scale(0.015625)"/><path id="Cmsy10-c" d="M 481 1472 
+Q 428 1472 393 1512 
+Q 359 1553 359 1600 
+Q 359 1647 393 1687 
+Q 428 1728 481 1728 
+L 5338 1728 
+Q 5094 1903 4906 2133 
+Q 4719 2363 4594 2627 
+Q 4469 2891 4416 3188 
+Q 4416 3272 4481 3272 
+L 4609 3272 
+Q 4631 3272 4648 3253 
+Q 4666 3234 4672 3213 
+Q 4725 2938 4839 2702 
+Q 4953 2466 5125 2262 
+Q 5297 2059 5509 1912 
+Q 5722 1766 5991 1672 
+Q 6034 1644 6034 1600 
+Q 6034 1550 5991 1538 
+Q 5656 1422 5378 1192 
+Q 5100 963 4919 652 
+Q 4738 341 4672 -13 
+Q 4666 -34 4647 -53 
+Q 4628 -72 4609 -72 
+L 4481 -72 
+Q 4416 -72 4416 13 
+Q 4497 450 4740 836 
+Q 4984 1222 5338 1472 
+L 481 1472 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmmi10-36" transform="translate(0 0.390625)"/><use xlink:href="#Cmsy10-c" transform="translate(60.478573 0.390625)"/><use xlink:href="#Cmr10-28" transform="translate(180.47863 0.390625)"/></g></g><g id="patch_9"><path d="M 161.082 107.574 
+Q 161.082 95.9415 161.082 84.309 
+" style="fill: none"/><path d="M 158.882 88.709 
+L 161.082 84.309 
+L 163.282 88.709 
+z
+" style="fill: var(--f-ink)"/></g><g id="patch_10"><path d="M 147.123 58.7175 
+Q 134.32725 58.7175 121.5315 58.7175 
+" style="fill: none"/><path d="M 125.9315 60.9175 
+L 121.5315 58.7175 
+L 125.9315 56.5175 
+z
+" style="fill: var(--f-ink)"/></g><g id="line2d_3"><defs><path id="m1e4d3e9de4" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: var(--f-c1); stroke-width: 1.3"/></defs><g clip-path="url(#pa47e4ba14d)"><use xlink:href="#m1e4d3e9de4" x="161.082" y="121.533" style="fill: var(--f-c1); stroke: var(--f-c1); stroke-width: 1.3"/></g></g><g id="line2d_4"><defs><path id="md84259038a" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: var(--f-ink); stroke-width: 1.3"/></defs><g clip-path="url(#pa47e4ba14d)"><use xlink:href="#md84259038a" x="105.246" y="58.7175" style="fill: var(--f-bg); stroke: var(--f-ink); stroke-width: 1.3"/></g></g></g><g id="axes_2"><g id="patch_11"><path d="M 264.24 224.88 
+L 478.08 224.88 
+L 478.08 8.88 
+L 264.24 8.88 
+L 264.24 224.88 
+z
+" style="fill: none"/></g><g id="matplotlib.axis_3"/><g id="matplotlib.axis_4"/><g id="patch_12"><path d="M 264.24 122.28 
+Q 371.16 122.28 477.185573 122.28 
+" style="fill: none; stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/><path d="M 473.985573 120.68 
+L 477.185573 122.28 
+L 473.985573 123.88 
+z
+" style="fill: var(--f-mut); stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/></g><g id="patch_13"><path d="M 314.555294 224.88 
+Q 314.555294 116.88 314.555294 9.774427 
+" style="fill: none; stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/><path d="M 312.955294 12.974427 
+L 314.555294 9.774427 
+L 316.155294 12.974427 
+z
+" style="fill: var(--f-mut); stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/></g><g id="line2d_5"><path d="M 427.764706 216.78 
+L 427.764706 19.68 
+" clip-path="url(#p6b088fa834)" style="fill: none; stroke-dasharray: 0.7,1.4; stroke-dashoffset: 0; stroke: var(--f-mut); stroke-width: 0.7; stroke-linecap: round"/></g><g id="line2d_6"><path d="M 386.883529 216.78 
+L 386.883529 19.68 
+" clip-path="url(#p6b088fa834)" style="fill: none; stroke-dasharray: 0.7,1.4; stroke-dashoffset: 0; stroke: var(--f-mut); stroke-width: 0.7; stroke-linecap: round"/></g><g id="line2d_7"><path d="M 346.002353 216.78 
+L 346.002353 19.68 
+" clip-path="url(#p6b088fa834)" style="fill: none; stroke-dasharray: 0.7,1.4; stroke-dashoffset: 0; stroke: var(--f-mut); stroke-width: 0.7; stroke-linecap: round"/></g><g id="text_8"><g style="fill: var(--f-ink)" transform="translate(478.08 125.34) scale(0.1 -0.1)"><use xlink:href="#LMRoman8-Regular-67" transform="translate(0 0.6875)"/><use xlink:href="#LMRoman8-Regular-67" transform="translate(35.399963 0.6875)"/><use xlink:href="#Cmr10-69" transform="translate(70.799927 0.6875)"/><use xlink:href="#Cmr10-82" transform="translate(144.383911 0.6875)"/><use xlink:href="#Cmmi10-2b" transform="translate(205.435724 0.6875)"/></g></g><g id="text_9"><g style="fill: var(--f-ink)" transform="translate(297.855294 7.73) scale(0.1 -0.1)"><use xlink:href="#Cmr10-79" transform="translate(0 0.6875)"/><use xlink:href="#Cmr10-38" transform="translate(36.083984 0.6875)"/><use xlink:href="#Cmmi10-2b" transform="translate(136.051813 0.6875)"/><use xlink:href="#Cmr10-29" transform="translate(199.753042 0.6875)"/><use xlink:href="#Cmmi10-30" transform="translate(297.438647 0.6875)"/></g><g style="fill: var(--f-ink)" transform="translate(314.555294 7.38) scale(0.1 -0.1)"/></g><g id="text_10"><g style="fill: var(--f-ink)" transform="translate(432.796235 163.54) scale(0.1 -0.1)"><defs><path id="Cmr10-64" d="M 594 0 
+L 594 225 
+Q 1394 225 1394 428 
+L 1394 3788 
+Q 1063 3628 556 3628 
+L 556 3853 
+Q 1341 3853 1741 4263 
+L 1831 4263 
+Q 1853 4263 1873 4245 
+Q 1894 4228 1894 4206 
+L 1894 428 
+Q 1894 225 2694 225 
+L 2694 0 
+L 594 0 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmsy10-2e" transform="translate(0 0.484375)"/><use xlink:href="#Cmr10-64" transform="translate(83.594135 -14.515587) scale(0.7)"/></g></g><g id="text_11"><g id="patch_14"><path d="M 423.084706 138.75 
+L 432.444706 138.75 
+L 432.444706 127.77 
+L 423.084706 127.77 
+z
+" style="fill: var(--f-bg)"/></g><g style="fill: var(--f-ink)" transform="translate(424.074706 136.014) scale(0.09 -0.09)"><use xlink:href="#Cmmi10-36" transform="translate(0 0.890625)"/><use xlink:href="#Cmr10-64" transform="translate(40.478516 -14.109337) scale(0.7)"/></g></g><g id="text_12"><g style="fill: var(--f-ink)" transform="translate(391.915059 36.64) scale(0.1 -0.1)"><defs><path id="Cmr10-31" d="M 319 0 
+L 319 172 
+Q 319 188 331 206 
+L 1325 1306 
+Q 1550 1550 1690 1715 
+Q 1831 1881 1968 2097 
+Q 2106 2313 2186 2536 
+Q 2266 2759 2266 3009 
+Q 2266 3272 2169 3511 
+Q 2072 3750 1880 3894 
+Q 1688 4038 1416 4038 
+Q 1138 4038 916 3870 
+Q 694 3703 603 3438 
+Q 628 3444 672 3444 
+Q 816 3444 917 3347 
+Q 1019 3250 1019 3097 
+Q 1019 2950 917 2848 
+Q 816 2747 672 2747 
+Q 522 2747 420 2851 
+Q 319 2956 319 3097 
+Q 319 3338 409 3548 
+Q 500 3759 670 3923 
+Q 841 4088 1055 4175 
+Q 1269 4263 1509 4263 
+Q 1875 4263 2190 4108 
+Q 2506 3953 2690 3670 
+Q 2875 3388 2875 3009 
+Q 2875 2731 2753 2481 
+Q 2631 2231 2440 2026 
+Q 2250 1822 1953 1562 
+Q 1656 1303 1563 1216 
+L 838 519 
+L 1453 519 
+Q 1906 519 2211 526 
+Q 2516 534 2534 550 
+Q 2609 631 2688 1141 
+L 2875 1141 
+L 2694 0 
+L 319 0 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmsy10-2e" transform="translate(0 0.484375)"/><use xlink:href="#Cmr10-31" transform="translate(83.594135 -14.515587) scale(0.7)"/></g></g><g id="text_13"><g id="patch_15"><path d="M 382.203529 138.75 
+L 391.563529 138.75 
+L 391.563529 127.77 
+L 382.203529 127.77 
+z
+" style="fill: var(--f-bg)"/></g><g style="fill: var(--f-ink)" transform="translate(383.193529 136.014) scale(0.09 -0.09)"><use xlink:href="#Cmmi10-36" transform="translate(0 0.890625)"/><use xlink:href="#Cmr10-31" transform="translate(40.478516 -14.109337) scale(0.7)"/></g></g><g id="text_14"><g style="fill: var(--f-ink)" transform="translate(351.033882 96.04) scale(0.1 -0.1)"><defs><path id="Cmr10-6e" d="M 609 494 
+Q 759 275 1012 169 
+Q 1266 63 1556 63 
+Q 1928 63 2084 380 
+Q 2241 697 2241 1100 
+Q 2241 1281 2208 1462 
+Q 2175 1644 2097 1800 
+Q 2019 1956 1883 2050 
+Q 1747 2144 1550 2144 
+L 1125 2144 
+Q 1069 2144 1069 2203 
+L 1069 2259 
+Q 1069 2309 1125 2309 
+L 1478 2338 
+Q 1703 2338 1851 2506 
+Q 2000 2675 2069 2917 
+Q 2138 3159 2138 3378 
+Q 2138 3684 1994 3881 
+Q 1850 4078 1556 4078 
+Q 1313 4078 1091 3986 
+Q 869 3894 738 3706 
+Q 750 3709 759 3711 
+Q 769 3713 781 3713 
+Q 925 3713 1022 3613 
+Q 1119 3513 1119 3372 
+Q 1119 3234 1022 3134 
+Q 925 3034 781 3034 
+Q 641 3034 541 3134 
+Q 441 3234 441 3372 
+Q 441 3647 606 3850 
+Q 772 4053 1033 4158 
+Q 1294 4263 1556 4263 
+Q 1750 4263 1965 4205 
+Q 2181 4147 2356 4039 
+Q 2531 3931 2642 3762 
+Q 2753 3594 2753 3378 
+Q 2753 3109 2633 2881 
+Q 2513 2653 2303 2487 
+Q 2094 2322 1844 2241 
+Q 2122 2188 2372 2031 
+Q 2622 1875 2773 1631 
+Q 2925 1388 2925 1106 
+Q 2925 753 2731 467 
+Q 2538 181 2222 20 
+Q 1906 -141 1556 -141 
+Q 1256 -141 954 -26 
+Q 653 88 461 316 
+Q 269 544 269 863 
+Q 269 1022 375 1128 
+Q 481 1234 641 1234 
+Q 744 1234 830 1186 
+Q 916 1138 964 1050 
+Q 1013 963 1013 863 
+Q 1013 706 903 600 
+Q 794 494 641 494 
+L 609 494 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmsy10-2e" transform="translate(0 0.484375)"/><use xlink:href="#Cmr10-6e" transform="translate(83.594135 -14.515587) scale(0.7)"/></g></g><g id="text_15"><g id="patch_16"><path d="M 341.322353 138.75 
+L 350.682353 138.75 
+L 350.682353 127.77 
+L 341.322353 127.77 
+z
+" style="fill: var(--f-bg)"/></g><g style="fill: var(--f-ink)" transform="translate(342.312353 136.014) scale(0.09 -0.09)"><use xlink:href="#Cmmi10-36" transform="translate(0 0.890625)"/><use xlink:href="#Cmr10-6e" transform="translate(40.478516 -14.109337) scale(0.7)"/></g></g><g id="text_16"><g id="patch_17"><path d="M 324.468529 213.045 
+L 449.298529 213.045 
+L 449.298529 198.915 
+L 324.468529 198.915 
+z
+" style="fill: var(--f-bg)"/></g><g style="fill: var(--f-ink)" transform="translate(325.998529 209.265) scale(0.09 -0.09)"><defs><path id="Cmsy10-70" d="M 481 850 
+Q 428 850 393 890 
+Q 359 931 359 978 
+Q 359 1031 393 1068 
+Q 428 1106 481 1106 
+L 4634 1106 
+Q 5009 1416 5453 1600 
+Q 5009 1784 4634 2094 
+L 481 2094 
+Q 428 2094 393 2131 
+Q 359 2169 359 2222 
+Q 359 2269 393 2309 
+Q 428 2350 481 2350 
+L 4353 2350 
+Q 4194 2516 3950 2850 
+Q 3706 3184 3706 3291 
+Q 3706 3319 3723 3339 
+Q 3741 3359 3769 3359 
+L 3897 3359 
+Q 3938 3359 3950 3322 
+Q 4109 3009 4314 2750 
+Q 4519 2491 4787 2272 
+Q 5056 2053 5353 1906 
+Q 5650 1759 5991 1672 
+Q 6034 1644 6034 1600 
+Q 6034 1550 5991 1538 
+Q 5325 1369 4792 934 
+Q 4259 500 3950 -122 
+Q 3938 -159 3897 -159 
+L 3769 -159 
+Q 3706 -159 3706 -91 
+Q 3706 -16 3832 179 
+Q 3959 375 4111 567 
+Q 4263 759 4353 850 
+L 481 850 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmmi10-36" transform="translate(0 0.658854)"/><use xlink:href="#Cmr10-64" transform="translate(40.478516 -14.341108) scale(0.7)"/><use xlink:href="#Cmmi10-6b" transform="translate(101.198988 0.658854)"/><use xlink:href="#Cmmi10-36" transform="translate(198.884592 0.658854)"/><use xlink:href="#Cmr10-31" transform="translate(239.363108 -14.341108) scale(0.7)"/><use xlink:href="#Cmmi10-6b" transform="translate(300.083581 0.658854)"/><use xlink:href="#Cmmi10-36" transform="translate(397.769185 0.658854)"/><use xlink:href="#Cmr10-6e" transform="translate(438.2477 -14.341108) scale(0.7)"/><use xlink:href="#Cmsy10-70" transform="translate(532.301269 0.658854)"/><use xlink:href="#Cmex10-61" transform="translate(685.634421 94)"/><use xlink:href="#Cmr10-c" transform="translate(732.851218 0.658854)"/><use xlink:href="#Cmsy10-2f" transform="translate(805.068015 0.658854)"/><use xlink:href="#Cmsy10-2e" transform="translate(832.753562 0.658854)"/><use xlink:href="#Cmr10-64" transform="translate(916.347696 -14.341108) scale(0.7)"/><use xlink:href="#Cmsy10-2e" transform="translate(957.068112 0.658854)"/><use xlink:href="#Cmr10-31" transform="translate(1040.662246 -14.341108) scale(0.7)"/><use xlink:href="#Cmsy10-2e" transform="translate(1081.382662 0.658854)"/><use xlink:href="#Cmr10-6e" transform="translate(1164.976796 -14.341108) scale(0.7)"/><use xlink:href="#Cmsy10-2f" transform="translate(1205.697212 0.658854)"/><use xlink:href="#Cmr10-c" transform="translate(1233.382759 0.658854)"/><use xlink:href="#Cmex10-40" transform="translate(1305.599556 94)"/></g></g><g id="line2d_8"><g clip-path="url(#p6b088fa834)"><use xlink:href="#m1e4d3e9de4" x="427.764706" y="170.88" style="fill: var(--f-c1); stroke: var(--f-c1); stroke-width: 1.3"/></g></g><g id="line2d_9"><defs><path id="m98dbdf6d91" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: var(--f-c2); stroke-width: 1.3"/></defs><g clip-path="url(#p6b088fa834)"><use xlink:href="#m98dbdf6d91" x="386.883529" y="43.98" style="fill: var(--f-c2); stroke: var(--f-c2); stroke-width: 1.3"/></g></g><g id="line2d_10"><defs><path id="m82487da121" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: var(--f-c3); stroke-width: 1.3"/></defs><g clip-path="url(#p6b088fa834)"><use xlink:href="#m82487da121" x="346.002353" y="103.38" style="fill: var(--f-c3); stroke: var(--f-c3); stroke-width: 1.3"/></g></g></g></g><defs><clipPath id="pa47e4ba14d"><rect x="2.88" y="23.82" width="223.344" height="186.12"/></clipPath><clipPath id="p6b088fa834"><rect x="264.24" y="8.88" width="213.84" height="216"/></clipPath></defs><defs><pattern id="h7da72f40b8" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72"><rect x="0" y="0" width="73" height="73" fill="none"/><path d="M -36 36 
+L 36 -36 
+M -32 40 
+L 40 -32 
+M -28 44 
+L 44 -28 
+M -24 48 
+L 48 -24 
+M -20 52 
+L 52 -20 
+M -16 56 
+L 56 -16 
+M -12 60 
+L 60 -12 
+M -8 64 
+L 64 -8 
+M -4 68 
+L 68 -4 
+M 0 72 
+L 72 0 
+M 4 76 
+L 76 4 
+M 8 80 
+L 80 8 
+M 12 84 
+L 84 12 
+M 16 88 
+L 88 16 
+M 20 92 
+L 92 20 
+M 24 96 
+L 96 24 
+M 28 100 
+L 100 28 
+M 32 104 
+L 104 32 
+M 36 108 
+L 108 36 
+" style="fill: var(--f-mut); stroke: var(--f-mut); stroke-width: 0.6; stroke-linecap: butt; stroke-linejoin: miter; stroke-opacity: 0.45"/></pattern></defs></svg><figcaption><span class="fig-n">Figure 1.2.</span> Left: for a two-point function <span class="m">F(\tau)=\lvac\cO^E(\tau)\cO^E(0)\vac</span> the domain of holomorphy is the right half-plane. Euclidean correlators live on the positive real axis and the Wightman function <span class="m">\lvac\cO(t)\cO(0)\vac</span> on its boundary, reached from the right. The left half-plane belongs to the other ordering. Right: for several operators, the ordering of the small real parts <span class="m">\eps_k</span> is the operator ordering, whatever the real times <span class="m">t_k</span> are.</figcaption></figure>
+<p>In Example <a class="ref" href="#w1-thm-2">1.2</a> all of this is explicit. The function <span class="m">e^{-\omega\tau}/2m\omega</span> is entire, and at <span class="m">\tau=it</span> it gives <span class="m">\lvac x(t)x(0)\vac=e^{-i\omega t}/2m\omega</span> for all real <span class="m">t</span>. The other branch, <span class="m">e^{+\omega\tau}/2m\omega</span>, gives the opposite ordering <span class="m">\lvac x(0)x(t)\vac=e^{+i\omega t}/2m\omega</span>. The time-ordered correlator is <span class="m">e^{-i\omega\abs{t}}/2m\omega</span>, and the commutator is <span class="m">-i\sin(\omega t)/m\omega</span>. For a discrete spectrum nothing subtle happens in the limit <span class="m">\eps\to0</span>. With a continuous spectrum the limit is singular, and that is the subject of the next lecture.</p>
+<div class="lecture" id="w1-lec-2"><span class="lec-n">Lecture 2</span><span class="lec-t">Wightman functions are distributions</span></div>
+<h2 id="w1-sec-5"><span class="num">1.5</span> Why smearing is necessary</h2>
+<p>Take the scale-invariant two-point function of Example <a class="ref" href="#w1-thm-3">1.3</a> and try to set <span class="m">\tau=it</span>. For <span class="m">t\ne0</span> we get <span class="m">(it)^{-2\Delta}</span>, a perfectly good number, but at <span class="m">t=0</span> the function blows up, in general with a non-integrable singularity. Is the Wightman function then ill defined? The spectral representation shows what is going on:</p>
+<div class="eq" id="w1-eq-20"><div class="md">\lvac\cO(t)\cO(0)\vac=\int_0^\infty\dd E\;\rho(E)\,e^{-iEt}.</div><span class="eqno">(1.20)</span></div>
+<p>The integrand oscillates but does not decay, and <span class="m">\rho</span> grows, so the integral does not converge for any <span class="m">t</span>. But integrate both sides against a smooth, rapidly decaying function <span class="m">f(t)</span> and the right-hand side becomes <span class="m">\int\dd E\,\rho(E)\tilde f(-E)</span>, where the Fourier transform <span class="m">\tilde f</span> decays faster than any power. This converges. <em>Wightman functions are not functions; they are distributions,</em> and <a class="ref" href="#w1-eq-20">(1.20)</a> is an identity between distributions. Let us recall the definitions.</p>
+<div class="thm definition upright" id="w1-thm-6"><p><span class="thm-head">Definition 1.6 <span class="thm-title">(Schwartz space and tempered distributions)</span>.</span> The Schwartz space <span class="m">\cS(\bR)</span> consists of smooth functions <span class="m">f</span> for which all the seminorms</p>
+<div class="eq" id="w1-eq-21"><div class="md">\|f\|_{m,n}=\sup_{t\in\bR}\,\abs{t^m\pd_t^nf(t)},\qquad m,n=0,1,2,\dots</div><span class="eqno">(1.21)</span></div>
+<p>are finite. A <em>tempered distribution</em> is a linear functional <span class="m">T:\cS\to\bC</span> that is bounded by finitely many seminorms: there are <span class="m">C</span> and <span class="m">N</span> with <span class="m">\abs{T(f)}\le C\sum_{m,n\le N}\|f\|_{m,n}</span> for all <span class="m">f\in\cS</span>. One writes <span class="m">T(f)=\int\dd t\,T(t)f(t)</span> even when <span class="m">T(t)</span> has no pointwise meaning.</p></div>
+<p>The Fourier transform maps <span class="m">\cS</span> to itself, so it extends to tempered distributions by <span class="m">(\cF T)(f)=T(\cF f)</span>. This is the main reason for choosing Schwartz functions as test functions: for tempered distributions, position space and momentum space are on an equal footing.</p>
+<h2 id="w1-sec-6"><span class="num">1.6</span> Boundary values of holomorphic functions</h2>
+<p>The limit in <a class="ref" href="#w1-eq-18">(1.18)</a> approaches the boundary of the domain of holomorphy, where <span class="m">F</span> is singular, and it does not exist pointwise. The following lemma says that it always exists after smearing, provided <span class="m">F</span> does not blow up faster than a power. We state it for one variable; the proof for several variables is the same.</p>
+<div class="thm lemma plain" id="w1-thm-7"><p><span class="thm-head">Lemma 1.7 <span class="thm-title">(Boundary values are tempered distributions)</span>.</span> 
+Let <span class="m">F(\tau)</span> be holomorphic for <span class="m">\Re\tau&gt;0</span> and suppose that for some constants <span class="m">C,k,N,\eps_0</span></p>
+<div class="eq" id="w1-eq-22"><div class="md">\abs{F(\eps+it)}\le C\,\eps^{-k}\,(1+\abs t)^N\qquad\text{for }0&lt;\eps\le\eps_0 .</div><span class="eqno">(1.22)</span></div>
+<p>Then for every <span class="m">f\in\cS</span> the limit <span class="m">T(f)=\lim_{\eps\to0^+}\int_{-\infty}^\infty\dd t\,F(\eps+it)f(t)</span> exists, and <span class="m">T</span> is a tempered distribution.</p></div>
+<div class="proof"><p><span class="proof-head">Proof.</span> We may take <span class="m">k</span> to be a positive integer. Let <span class="m">a(\eps)=\int\dd t\,F(\eps+it)f(t)</span> for <span class="m">0&lt;\eps\le\eps_0</span>. The idea is to trade powers of <span class="m">1/\eps</span> for derivatives of the test function. Holomorphy says that <span class="m">F</span> depends on <span class="m">\eps</span> and <span class="m">t</span> only through <span class="m">\eps+it</span>, so <span class="m">\pd_\eps F(\eps+it)=-i\,\pd_tF(\eps+it)</span>. Differentiating under the integral <span class="m">n</span> times and integrating by parts (there are no boundary terms because <span class="m">f</span> decays faster than any power),</p>
+<div class="eq" id="w1-eq-23"><div class="md">a^{(n)}(\eps)=\int\dd t\,\big[(-i\pd_t)^nF(\eps+it)\big]f(t)=\int\dd t\,F(\eps+it)\,(i\pd_t)^nf(t).</div><span class="eqno">(1.23)</span></div>
+<p>Using <a class="ref" href="#w1-eq-22">(1.22)</a>,</p>
+<div class="eq" id="w1-eq-24"><div class="md">\abs{a^{(n)}(\eps)}\le\frac{C_n}{\eps^k},\qquad C_n=C\int\dd t\,(1+\abs t)^N\abs{f^{(n)}(t)} ,</div><span class="eqno">(1.24)</span></div>
+<p>and <span class="m">C_n</span> is bounded by finitely many seminorms of <span class="m">f</span>. The bound does not improve as <span class="m">n</span> grows, but now we integrate back down. Starting from <span class="m">n=k+1</span> and integrating from <span class="m">\eps</span> to <span class="m">\eps_0</span>,</p>
+<div class="eq" id="w1-eq-25"><div class="md">\abs{a^{(k)}(\eps)}\le\abs{a^{(k)}(\eps_0)}+\int_\eps^{\eps_0}\dd\eps'\,\frac{C_{k+1}}{\eps'^{\,k}}\le A_k+\frac{B_k}{\eps^{k-1}} .</div><span class="eqno">(1.25)</span></div>
+<p>Each integration lowers the degree of divergence by one. After <span class="m">k-1</span> steps, <span class="m">\abs{a''(\eps)}\le A_2+B_2/\eps</span>, then <span class="m">\abs{a'(\eps)}\le A_1+B_1\abs{\log\eps}</span>, and this is integrable at <span class="m">\eps=0</span>. Hence <span class="m">a(\eps)=a(\eps_0)-\int_\eps^{\eps_0}a'</span> converges as <span class="m">\eps\to0</span>. All constants are bounded by finitely many seminorms of <span class="m">f</span>, so the limit is a tempered distribution. <span class="qed" title="end of proof">∎</span></p></div>
+<p>A power-law divergence at the boundary is exactly what local operators produce: in the scale-invariant example <span class="m">\abs{F(\eps+it)}\le\eps^{-2\Delta}</span>. Operators that create high-energy states with exponentially growing amplitudes, such as a line operator extended in Euclidean time, violate <a class="ref" href="#w1-eq-22">(1.22)</a> and their correlators need not have boundary values.</p>
+<div class="thm example upright" id="w1-thm-8"><p><span class="thm-head">Example 1.8 <span class="thm-title">(The simplest boundary value)</span>.</span> 
+Take <span class="m">F(\tau)=1/\tau</span>. Then <span class="m">F(\eps+it)=-i/(t-i\eps)</span>, and for a test function <span class="m">f</span></p>
+<div class="eq" id="w1-eq-26"><div class="md">\int\dd t\,\frac{f(t)}{t-i\eps}=\int\dd t\,\frac{t\,f(t)}{t^2+\eps^2}+i\int\dd t\,\frac{\eps\,f(t)}{t^2+\eps^2}
+\;\xrightarrow{\ \eps\to0\ }\;\mathrm{P}\!\!\int\dd t\,\frac{f(t)}{t}+i\pi f(0).</div><span class="eqno">(1.26)</span></div>
+<p>This is the Sokhotski–Plemelj formula, <span class="m">\frac{1}{t-i0}=\mathrm{P}\frac1t+i\pi\delta(t)</span>. The boundary value from the other side is <span class="m">\frac{1}{t+i0}=\mathrm P\frac1t-i\pi\delta(t)</span>. The two boundary values of the single analytic function <span class="m">1/t</span> differ by a distribution supported at the singularity. This is a preview of how commutators arise.</p></div>
+<h2 id="w1-sec-7"><span class="num">1.7</span> Worked example: the two-point function in one dimension</h2>
+<p>We now work out one example in full. For the scale-invariant two-point function, <a class="ref" href="#w1-eq-18">(1.18)</a> gives the Wightman distribution</p>
+<div class="eq" id="w1-eq-27"><div class="md">\lvac\cO(t)\cO(0)\vac=\lim_{\eps\to0^+}\frac{1}{(\eps+it)^{2\Delta}} .</div><span class="eqno">(1.27)</span></div>
+<p>The phase of the non-integer power is fixed by continuity from <span class="m">t=0</span>, where the function is real and positive. The prescription is: integrate against <span class="m">f(t)</span> at finite <span class="m">\eps</span>, then take the limit. Lemma <a class="ref" href="#w1-thm-7">1.7</a> guarantees that the result is finite however large <span class="m">\Delta</span> is, even though the naive limit <span class="m">(it)^{-2\Delta}</span> has a terrible singularity at <span class="m">t=0</span>.</p>
+<p><span class="runin">Fourier transform from the spectral density.</span> The cleanest way to see what the distribution <a class="ref" href="#w1-eq-27">(1.27)</a> is, is to pass to frequency space. Inserting <a class="ref" href="#w1-eq-6">(1.6)</a>, which is valid because <span class="m">\Re(\eps+it)&gt;0</span>,</p>
+<div class="eq" id="w1-eq-28"><div class="md">\begin{aligned}
+\int_{-\infty}^\infty\dd t\,\frac{e^{i\omega t}}{(\eps+it)^{2\Delta}}
+&amp;=\frac{1}{\Gamma(2\Delta)}\int_0^\infty\dd E\,E^{2\Delta-1}e^{-\eps E}\;2\pi\delta(\omega-E)\\
+&amp;=\frac{2\pi}{\Gamma(2\Delta)}\,\omega^{2\Delta-1}e^{-\eps\omega}\,\theta(\omega)
+\;\xrightarrow{\ \eps\to0\ }\;\frac{2\pi}{\Gamma(2\Delta)}\,\omega^{2\Delta-1}\,\theta(\omega)=2\pi\rho(\omega).
+\end{aligned}</div><span class="eqno">(1.28)</span></div>
+<p>In frequency space the regulator <span class="m">\eps</span> is a harmless convergence factor and the limit is a locally integrable function. The Fourier transform of a Wightman two-point function is, up to <span class="m">2\pi</span>, the spectral density.</p>
+<p><span class="runin">The same result by contour deformation.</span> It is instructive to see how the answer emerges from the analytic structure in <span class="m">t</span> (Figure <a class="ref" href="#w1-fig-w01-ftcontour">1.3</a>). As a function of complex <span class="m">t</span>, the integrand <span class="m">e^{i\omega t}(\eps+it)^{-2\Delta}</span> has a single branch point at <span class="m">t=i\eps</span>. We place the cut along <span class="m">t=is</span> with <span class="m">s\ge\eps</span>, where <span class="m">\eps+it</span> is real and negative.</p>
+<ul><li>For <span class="m">\omega&lt;0</span> the factor <span class="m">e^{i\omega t}</span> decays in the lower half-plane, where the integrand is holomorphic. Closing the contour there gives zero. This is the origin of <span class="m">\theta(\omega)</span>: the bra <span class="m">\lvac\cO(t)=\lvac\cO(0)e^{-iHt}</span> is a superposition of <span class="m">e^{-iEt}</span> with <span class="m">E\ge0</span> only.</li>
+<li><p>For <span class="m">\omega&gt;0</span> we deform the contour upward, and it wraps the cut, coming down its left side and going up its right side. On the two sides <span class="m">\eps+it=-(s-\eps)\pm i0</span>, so <span class="m">(\eps+it)^{-2\Delta}=(s-\eps)^{-2\Delta}e^{\mp2\pi i\Delta}</span> on the right and left side respectively. With <span class="m">\dd t=i\,\dd s</span>,</p>
+<div class="eq" id="w1-eq-29"><div class="md">\begin{aligned}
+\int\dd t\,\frac{e^{i\omega t}}{(\eps+it)^{2\Delta}}
+&amp;=i\big(e^{-2\pi i\Delta}-e^{2\pi i\Delta}\big)\int_\eps^\infty\dd s\,\frac{e^{-\omega s}}{(s-\eps)^{2\Delta}}\\
+&amp;=2\sin(2\pi\Delta)\,\Gamma(1-2\Delta)\,\omega^{2\Delta-1}e^{-\omega\eps},
+\end{aligned}</div><span class="eqno">(1.29)</span></div>
+<p>which equals <a class="ref" href="#w1-eq-28">(1.28)</a> by the reflection formula <span class="m">\Gamma(x)\Gamma(1-x)=\pi/\sin\pi x</span>. (We assumed <span class="m">\Delta&lt;\half</span> so that the integral converges at <span class="m">s=\eps</span>; larger <span class="m">\Delta</span> follow by analytic continuation in <span class="m">\Delta</span>.)</p></li></ul>
+<figure class="fig" id="w1-fig-w01-ftcontour" style="--w:90%"><svg viewBox="0 0 490.76 195.378783" role="img" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs></defs><g id="figure_1"><g id="patch_1"><path d="M 0 195.378783 
+L 490.76 195.378783 
+L 490.76 0 
+L 0 0 
+L 0 195.378783 
+z
+" style="fill: none"/></g><g id="axes_1"><g id="patch_2"><path d="M 2.88 192.498783 
+L 219.456 192.498783 
+L 219.456 8.88 
+L 2.88 8.88 
+L 2.88 192.498783 
+z
+" style="fill: none"/></g><g id="matplotlib.axis_1"/><g id="matplotlib.axis_2"/><g id="patch_3"><path d="M 2.88 112.459826 
+Q 111.168 112.459826 218.561573 112.459826 
+" style="fill: none; stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/><path d="M 215.361573 110.859826 
+L 218.561573 112.459826 
+L 215.361573 114.059826 
+z
+" style="fill: var(--f-mut); stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/></g><g id="patch_4"><path d="M 111.168 192.498783 
+Q 111.168 100.689391 111.168 9.774427 
+" style="fill: none; stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/><path d="M 109.568 12.974427 
+L 111.168 9.774427 
+L 112.768 12.974427 
+z
+" style="fill: var(--f-mut); stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/></g><g id="line2d_1"><path d="M 111.168 91.273043 
+L 108.896493 88.582658 
+L 111.168 85.892273 
+L 113.439507 83.201888 
+L 111.168 80.511503 
+L 108.896493 77.821118 
+L 111.168 75.130733 
+L 113.439507 72.440348 
+L 111.168 69.749963 
+L 108.896493 67.059578 
+L 111.168 64.369193 
+L 113.439507 61.678807 
+L 111.168 58.988422 
+L 108.896493 56.298037 
+L 111.168 53.607652 
+L 113.439507 50.917267 
+L 111.168 48.226882 
+L 108.896493 45.536497 
+L 111.168 42.846112 
+L 113.439507 40.155727 
+L 111.168 37.465342 
+L 108.896493 34.774957 
+L 111.168 32.084571 
+L 113.439507 29.394186 
+L 111.168 26.703801 
+L 108.896493 24.013416 
+L 111.168 21.323031 
+L 113.439507 18.632646 
+L 111.168 15.942261 
+" clip-path="url(#p13a15768eb)" style="fill: none; stroke: var(--f-c2); stroke-linejoin: miter"/></g><g id="line2d_2"><path d="M 21.712696 112.459826 
+L 200.623304 112.459826 
+" clip-path="url(#p13a15768eb)" style="fill: none; stroke: var(--f-c1); stroke-width: 1.8; stroke-linecap: round"/></g><g id="line2d_3"><path d="M 200.623304 112.459826 
+L 200.552581 115.361125 
+L 200.340522 118.257837 
+L 199.987463 121.14538 
+L 199.493962 124.019191 
+L 198.860799 126.874723 
+L 198.088977 129.707462 
+L 197.179714 132.51293 
+L 196.134449 135.286689 
+L 194.954835 138.024354 
+L 193.642736 140.721597 
+L 192.200228 143.374152 
+L 190.629591 145.977825 
+L 188.93331 148.528499 
+L 187.114065 151.022141 
+L 185.174734 153.454808 
+L 183.118383 155.822654 
+L 180.948264 158.121934 
+L 178.667808 160.349013 
+L 176.280621 162.500369 
+L 173.790477 164.572601 
+L 171.201314 166.562432 
+L 168.517226 168.466716 
+L 165.742458 170.282441 
+L 162.881396 172.006737 
+L 159.938564 173.636876 
+L 156.918616 175.170283 
+L 153.826327 176.604531 
+L 150.666587 177.937353 
+L 147.444391 179.166642 
+L 144.164835 180.290454 
+L 140.833103 181.307011 
+L 137.454466 182.214707 
+L 134.034264 183.012106 
+L 130.577905 183.697948 
+L 127.090856 184.271147 
+L 123.578629 184.730798 
+L 120.046779 185.076174 
+L 116.500889 185.306728 
+L 112.946567 185.422096 
+L 109.389433 185.422096 
+L 105.835111 185.306728 
+L 102.289221 185.076174 
+L 98.757371 184.730798 
+L 95.245144 184.271147 
+L 91.758095 183.697948 
+L 88.301736 183.012106 
+L 84.881534 182.214707 
+L 81.502897 181.307011 
+L 78.171165 180.290454 
+L 74.891609 179.166642 
+L 71.669413 177.937353 
+L 68.509673 176.604531 
+L 65.417384 175.170283 
+L 62.397436 173.636876 
+L 59.454604 172.006737 
+L 56.593542 170.282441 
+L 53.818774 168.466716 
+L 51.134686 166.562432 
+L 48.545523 164.572601 
+L 46.055379 162.500369 
+L 43.668192 160.349013 
+L 41.387736 158.121934 
+L 39.217617 155.822654 
+L 37.161266 153.454808 
+L 35.221935 151.022141 
+L 33.40269 148.528499 
+L 31.706409 145.977825 
+L 30.135772 143.374152 
+L 28.693264 140.721597 
+L 27.381165 138.024354 
+L 26.201551 135.286689 
+L 25.156286 132.51293 
+L 24.247023 129.707462 
+L 23.475201 126.874723 
+L 22.842038 124.019191 
+L 22.348537 121.14538 
+L 21.995478 118.257837 
+L 21.783419 115.361125 
+L 21.712696 112.459826 
+" clip-path="url(#p13a15768eb)" style="fill: none; stroke-dasharray: 4.8,3.6; stroke-dashoffset: 0; stroke: var(--f-c1); stroke-width: 1.2; stroke-linecap: round"/></g><g id="text_1"><g style="fill: var(--f-ink)" transform="translate(219.456 115.519826) scale(0.1 -0.1)"><defs><path id="LMRoman8-Regular-67" transform="scale(0.015625)"/><path id="Cmr10-69" d="M 213 0 
+L 213 225 
+Q 872 225 872 428 
+L 872 3944 
+Q 872 4147 213 4147 
+L 213 4372 
+L 2222 4372 
+Q 2581 4372 2976 4242 
+Q 3372 4113 3637 3847 
+Q 3903 3581 3903 3213 
+Q 3903 2944 3742 2733 
+Q 3581 2522 3329 2380 
+Q 3078 2238 2816 2175 
+Q 3103 2075 3318 1856 
+Q 3534 1638 3578 1356 
+L 3669 788 
+Q 3731 403 3800 214 
+Q 3869 25 4103 25 
+Q 4303 25 4401 211 
+Q 4500 397 4500 616 
+Q 4500 638 4520 655 
+Q 4541 672 4563 672 
+L 4622 672 
+Q 4684 672 4684 588 
+Q 4684 413 4615 245 
+Q 4547 78 4417 -31 
+Q 4288 -141 4109 -141 
+Q 3647 -141 3314 89 
+Q 2981 319 2981 763 
+L 2981 1331 
+Q 2981 1650 2759 1878 
+Q 2538 2106 2216 2106 
+L 1447 2106 
+L 1447 428 
+Q 1447 225 2106 225 
+L 2106 0 
+L 213 0 
+z
+M 1447 2272 
+L 2131 2272 
+Q 2663 2272 2941 2486 
+Q 3219 2700 3219 3213 
+Q 3219 3722 2944 3934 
+Q 2669 4147 2131 4147 
+L 1772 4147 
+Q 1656 4147 1592 4137 
+Q 1528 4128 1487 4083 
+Q 1447 4038 1447 3944 
+L 1447 2272 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-82" d="M 1594 -72 
+Q 1203 -72 876 133 
+Q 550 338 364 680 
+Q 178 1022 178 1403 
+Q 178 1778 348 2115 
+Q 519 2453 823 2661 
+Q 1128 2869 1503 2869 
+Q 1797 2869 2014 2770 
+Q 2231 2672 2372 2497 
+Q 2513 2322 2584 2084 
+Q 2656 1847 2656 1563 
+Q 2656 1478 2591 1478 
+L 738 1478 
+L 738 1409 
+Q 738 878 952 497 
+Q 1166 116 1650 116 
+Q 1847 116 2014 203 
+Q 2181 291 2304 447 
+Q 2428 603 2472 781 
+Q 2478 803 2495 820 
+Q 2513 838 2534 838 
+L 2591 838 
+Q 2656 838 2656 756 
+Q 2566 394 2266 161 
+Q 1966 -72 1594 -72 
+z
+M 744 1638 
+L 2203 1638 
+Q 2203 1878 2136 2125 
+Q 2069 2372 1912 2536 
+Q 1756 2700 1503 2700 
+Q 1141 2700 942 2361 
+Q 744 2022 744 1638 
+z
+" transform="scale(0.015625)"/><path id="Cmmi10-30" d="M 397 519 
+Q 397 613 416 697 
+L 878 2534 
+L 206 2534 
+Q 141 2534 141 2619 
+Q 166 2759 225 2759 
+L 934 2759 
+L 1191 3803 
+Q 1216 3888 1291 3947 
+Q 1366 4006 1459 4006 
+Q 1541 4006 1595 3957 
+Q 1650 3909 1650 3828 
+Q 1650 3809 1648 3798 
+Q 1647 3788 1644 3775 
+L 1388 2759 
+L 2047 2759 
+Q 2113 2759 2113 2675 
+Q 2109 2659 2100 2621 
+Q 2091 2584 2075 2559 
+Q 2059 2534 2028 2534 
+L 1331 2534 
+L 872 684 
+Q 825 503 825 372 
+Q 825 97 1013 97 
+Q 1294 97 1511 361 
+Q 1728 625 1844 941 
+Q 1869 978 1894 978 
+L 1972 978 
+Q 1997 978 2012 961 
+Q 2028 944 2028 922 
+Q 2028 909 2022 903 
+Q 1881 516 1612 222 
+Q 1344 -72 997 -72 
+Q 744 -72 570 93 
+Q 397 259 397 519 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#LMRoman8-Regular-67" transform="translate(0 0.6875)"/><use xlink:href="#LMRoman8-Regular-67" transform="translate(35.399963 0.6875)"/><use xlink:href="#Cmr10-69" transform="translate(70.799927 0.6875)"/><use xlink:href="#Cmr10-82" transform="translate(144.383911 0.6875)"/><use xlink:href="#Cmmi10-30" transform="translate(205.435724 0.6875)"/></g></g><g id="text_2"><g style="fill: var(--f-ink)" transform="translate(102.518 7.73) scale(0.1 -0.1)"><defs><path id="Cmr10-79" d="M 166 0 
+L 166 225 
+Q 856 225 856 428 
+L 856 3944 
+Q 856 4147 166 4147 
+L 166 4372 
+L 2144 4372 
+L 2144 4147 
+Q 1453 4147 1453 3944 
+L 1453 428 
+Q 1453 225 2144 225 
+L 2144 0 
+L 166 0 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-38" d="M 191 0 
+L 191 225 
+Q 409 225 550 259 
+Q 691 294 691 428 
+L 691 2175 
+Q 691 2347 639 2423 
+Q 588 2500 491 2517 
+Q 394 2534 191 2534 
+L 191 2759 
+L 1119 2828 
+L 1119 2203 
+Q 1247 2478 1498 2653 
+Q 1750 2828 2047 2828 
+Q 2784 2828 2913 2228 
+Q 3041 2497 3287 2662 
+Q 3534 2828 3828 2828 
+Q 4119 2828 4317 2734 
+Q 4516 2641 4616 2448 
+Q 4716 2256 4716 1966 
+L 4716 428 
+Q 4716 294 4858 259 
+Q 5000 225 5216 225 
+L 5216 0 
+L 3750 0 
+L 3750 225 
+Q 3969 225 4109 259 
+Q 4250 294 4250 428 
+L 4250 1947 
+Q 4250 2269 4159 2466 
+Q 4069 2663 3788 2663 
+Q 3419 2663 3178 2366 
+Q 2938 2069 2938 1691 
+L 2938 428 
+Q 2938 294 3078 259 
+Q 3219 225 3438 225 
+L 3438 0 
+L 1972 0 
+L 1972 225 
+Q 2191 225 2331 259 
+Q 2472 294 2472 428 
+L 2472 1947 
+Q 2472 2259 2381 2461 
+Q 2291 2663 2009 2663 
+Q 1638 2663 1398 2366 
+Q 1159 2069 1159 1691 
+L 1159 428 
+Q 1159 294 1300 259 
+Q 1441 225 1656 225 
+L 1656 0 
+L 191 0 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmr10-79" transform="translate(0 0.6875)"/><use xlink:href="#Cmr10-38" transform="translate(36.083984 0.6875)"/><use xlink:href="#Cmmi10-30" transform="translate(136.051813 0.6875)"/></g><g style="fill: var(--f-ink)" transform="translate(111.168 7.38) scale(0.1 -0.1)"/></g><g id="text_3"><g style="fill: var(--f-ink)" transform="translate(118.701078 101.822765) scale(0.09 -0.09)"><defs><path id="Cmmi10-37" d="M 500 459 
+Q 500 578 550 709 
+L 1069 2088 
+Q 1153 2322 1153 2472 
+Q 1153 2663 1013 2663 
+Q 759 2663 595 2402 
+Q 431 2141 353 1819 
+Q 341 1778 300 1778 
+L 225 1778 
+Q 172 1778 172 1838 
+L 172 1856 
+Q 275 2238 487 2533 
+Q 700 2828 1025 2828 
+Q 1253 2828 1411 2678 
+Q 1569 2528 1569 2297 
+Q 1569 2178 1516 2047 
+L 997 672 
+Q 909 459 909 288 
+Q 909 97 1056 97 
+Q 1306 97 1473 364 
+Q 1641 631 1709 941 
+Q 1722 978 1759 978 
+L 1838 978 
+Q 1863 978 1878 961 
+Q 1894 944 1894 922 
+Q 1894 916 1888 903 
+Q 1800 541 1583 234 
+Q 1366 -72 1044 -72 
+Q 819 -72 659 83 
+Q 500 238 500 459 
+z
+M 1222 3878 
+Q 1222 4013 1334 4122 
+Q 1447 4231 1581 4231 
+Q 1691 4231 1761 4164 
+Q 1831 4097 1831 3994 
+Q 1831 3850 1717 3742 
+Q 1603 3634 1466 3634 
+Q 1363 3634 1292 3704 
+Q 1222 3775 1222 3878 
+z
+" transform="scale(0.015625)"/><path id="Cmmi10-36" d="M 788 903 
+Q 788 688 866 503 
+Q 944 319 1101 208 
+Q 1259 97 1472 97 
+Q 1616 97 1778 159 
+Q 1941 222 2080 297 
+Q 2219 372 2222 372 
+Q 2256 372 2276 333 
+Q 2297 294 2297 256 
+Q 2297 222 2278 213 
+Q 1878 -72 1466 -72 
+Q 1128 -72 856 86 
+Q 584 244 436 525 
+Q 288 806 288 1141 
+Q 288 1472 422 1770 
+Q 556 2069 793 2291 
+Q 1031 2513 1331 2636 
+Q 1631 2759 1959 2759 
+L 2322 2759 
+Q 2419 2759 2419 2663 
+Q 2419 2609 2383 2571 
+Q 2347 2534 2297 2534 
+L 1947 2534 
+Q 1691 2534 1483 2421 
+Q 1275 2309 1134 2109 
+Q 994 1909 916 1656 
+L 2047 1656 
+Q 2091 1656 2117 1629 
+Q 2144 1603 2144 1563 
+Q 2144 1509 2109 1471 
+Q 2075 1434 2022 1434 
+L 856 1434 
+Q 788 1103 788 903 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmmi10-37" transform="translate(0 0.890625)"/><use xlink:href="#Cmmi10-36" transform="translate(34.423828 0.890625)"/></g></g><g id="text_4"><g style="fill: var(--f-ink)" transform="translate(5.234087 19.294087) scale(0.1 -0.1)"><defs><path id="LMRoman8-Regular-55" d="M 2259 -1523 
+C 2259 -1498 2253 -1491 2170 -1408 
+C 1293 -582 1075 608 1075 1600 
+C 1075 3443 1837 4307 2163 4602 
+C 2253 4685 2259 4691 2259 4723 
+C 2259 4755 2234 4800 2170 4800 
+C 2067 4800 1747 4474 1696 4416 
+C 838 3520 659 2368 659 1600 
+C 659 166 1261 -986 2131 -1600 
+C 2182 -1600 2259 -1600 2259 -1523 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-1c" d="M 3290 576 
+L 3290 928 
+L 3091 928 
+L 3091 576 
+C 3091 314 2995 211 2861 211 
+C 2624 211 2624 506 2624 576 
+L 2624 1907 
+C 2624 2534 2016 2854 1434 2854 
+C 902 2854 429 2650 429 2227 
+C 429 2035 563 1920 730 1920 
+C 909 1920 1030 2048 1030 2221 
+C 1030 2374 934 2483 794 2515 
+C 1030 2675 1376 2675 1421 2675 
+C 1779 2675 2138 2426 2138 1901 
+L 2138 1702 
+C 1766 1683 1338 1664 890 1478 
+C 326 1235 218 864 218 653 
+C 218 102 864 -64 1306 -64 
+C 1773 -64 2061 198 2202 454 
+C 2234 211 2400 -32 2682 -32 
+C 2746 -32 3290 -6 3290 576 
+z
+M 2138 902 
+C 2138 282 1613 115 1357 115 
+C 1024 115 742 339 742 646 
+C 742 1069 1139 1504 2138 1536 
+L 2138 902 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-56" d="M 1978 1600 
+C 1978 2208 1875 2938 1478 3693 
+C 1165 4282 582 4800 467 4800 
+C 403 4800 384 4755 384 4723 
+C 384 4698 384 4685 461 4608 
+C 1357 3757 1562 2586 1562 1600 
+C 1562 -237 800 -1107 474 -1402 
+C 390 -1485 384 -1491 384 -1523 
+C 384 -1555 403 -1600 467 -1600 
+C 570 -1600 890 -1274 941 -1216 
+C 1798 -320 1978 832 1978 1600 
+z
+" transform="scale(0.015625)"/><path id="Cmmi10-1d" d="M 775 -72 
+Q 413 -72 252 193 
+Q 91 459 91 844 
+Q 91 1097 136 1339 
+Q 181 1581 273 1829 
+Q 366 2078 484 2295 
+Q 603 2513 750 2719 
+Q 778 2759 825 2759 
+Q 866 2759 891 2734 
+Q 916 2709 916 2675 
+Q 916 2641 897 2613 
+Q 313 1809 313 1131 
+Q 313 838 448 627 
+Q 584 416 863 416 
+Q 1103 416 1308 556 
+Q 1513 697 1663 916 
+Q 1663 1028 1702 1265 
+Q 1741 1503 1823 1689 
+Q 1906 1875 2022 1875 
+Q 2169 1875 2169 1703 
+Q 2169 1603 2126 1451 
+Q 2084 1300 2032 1169 
+Q 1981 1038 1906 872 
+Q 1981 416 2363 416 
+Q 2584 416 2807 544 
+Q 3031 672 3203 880 
+Q 3375 1088 3473 1328 
+Q 3572 1569 3572 1784 
+Q 3572 1978 3511 2086 
+Q 3450 2194 3350 2312 
+Q 3250 2431 3250 2503 
+Q 3250 2628 3356 2731 
+Q 3463 2834 3584 2834 
+Q 3741 2834 3806 2692 
+Q 3872 2550 3872 2369 
+Q 3872 2075 3755 1628 
+Q 3638 1181 3488 884 
+Q 3281 481 2970 204 
+Q 2659 -72 2272 -72 
+Q 2025 -72 1873 76 
+Q 1722 225 1678 481 
+Q 1500 228 1272 78 
+Q 1044 -72 775 -72 
+z
+" transform="scale(0.015625)"/><path id="Cmmi10-63" d="M 594 1491 
+Q 531 1519 531 1600 
+Q 531 1681 616 1722 
+L 4269 3444 
+Q 4294 3456 4313 3456 
+Q 4369 3456 4405 3417 
+Q 4441 3378 4441 3328 
+Q 4441 3250 4366 3206 
+L 959 1600 
+L 4384 -19 
+Q 4441 -38 4441 -128 
+Q 4441 -178 4405 -217 
+Q 4369 -256 4313 -256 
+Q 4294 -256 4269 -244 
+L 594 1491 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-28" d="M 1600 -141 
+Q 816 -141 533 504 
+Q 250 1150 250 2041 
+Q 250 2597 351 3087 
+Q 453 3578 754 3920 
+Q 1056 4263 1600 4263 
+Q 2022 4263 2290 4056 
+Q 2559 3850 2700 3523 
+Q 2841 3197 2892 2823 
+Q 2944 2450 2944 2041 
+Q 2944 1491 2842 1011 
+Q 2741 531 2444 195 
+Q 2147 -141 1600 -141 
+z
+M 1600 25 
+Q 1956 25 2131 390 
+Q 2306 756 2347 1200 
+Q 2388 1644 2388 2144 
+Q 2388 2625 2347 3031 
+Q 2306 3438 2132 3767 
+Q 1959 4097 1600 4097 
+Q 1238 4097 1063 3765 
+Q 888 3434 847 3029 
+Q 806 2625 806 2144 
+Q 806 1788 823 1472 
+Q 841 1156 916 820 
+Q 991 484 1158 254 
+Q 1325 25 1600 25 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#LMRoman8-Regular-55"/><use xlink:href="#LMRoman8-Regular-1c" transform="translate(41.299957 0)"/><use xlink:href="#LMRoman8-Regular-56" transform="translate(94.399902 0)"/><use xlink:href="#LMRoman8-Regular-67" transform="translate(135.69986 0)"/><use xlink:href="#Cmmi10-1d" transform="translate(171.099823 0)"/><use xlink:href="#Cmmi10-63" transform="translate(253.306911 0)"/><use xlink:href="#Cmr10-28" transform="translate(350.992516 0)"/></g></g><g id="text_5"><g style="fill: var(--f-ink)" transform="translate(140.280652 150.85813) scale(0.09 -0.09)"><defs><path id="Cmmi10-3" d="M 1288 -72 
+Q 981 -72 751 87 
+Q 522 247 401 517 
+Q 281 788 281 1088 
+Q 281 1544 511 1945 
+Q 741 2347 1134 2587 
+Q 1528 2828 1978 2828 
+Q 2253 2828 2458 2686 
+Q 2663 2544 2663 2278 
+Q 2663 1909 2369 1729 
+Q 2075 1550 1706 1508 
+Q 1338 1466 891 1466 
+L 872 1466 
+Q 769 1084 769 813 
+Q 769 528 900 312 
+Q 1031 97 1300 97 
+Q 1681 97 2032 272 
+Q 2384 447 2606 756 
+Q 2625 775 2656 775 
+Q 2688 775 2720 739 
+Q 2753 703 2753 672 
+Q 2753 647 2741 634 
+Q 2506 306 2109 117 
+Q 1713 -72 1288 -72 
+z
+M 909 1631 
+Q 1281 1631 1597 1665 
+Q 1913 1700 2169 1839 
+Q 2425 1978 2425 2272 
+Q 2425 2391 2359 2480 
+Q 2294 2569 2189 2616 
+Q 2084 2663 1972 2663 
+Q 1700 2663 1483 2516 
+Q 1266 2369 1125 2133 
+Q 984 1897 909 1631 
+z
+" transform="scale(0.015625)"/><path id="Cmsy10-c" d="M 481 1472 
+Q 428 1472 393 1512 
+Q 359 1553 359 1600 
+Q 359 1647 393 1687 
+Q 428 1728 481 1728 
+L 5338 1728 
+Q 5094 1903 4906 2133 
+Q 4719 2363 4594 2627 
+Q 4469 2891 4416 3188 
+Q 4416 3272 4481 3272 
+L 4609 3272 
+Q 4631 3272 4648 3253 
+Q 4666 3234 4672 3213 
+Q 4725 2938 4839 2702 
+Q 4953 2466 5125 2262 
+Q 5297 2059 5509 1912 
+Q 5722 1766 5991 1672 
+Q 6034 1644 6034 1600 
+Q 6034 1550 5991 1538 
+Q 5656 1422 5378 1192 
+Q 5100 963 4919 652 
+Q 4738 341 4672 -13 
+Q 4666 -34 4647 -53 
+Q 4628 -72 4609 -72 
+L 4481 -72 
+Q 4416 -72 4416 13 
+Q 4497 450 4740 836 
+Q 4984 1222 5338 1472 
+L 481 1472 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmmi10-3" transform="translate(0 0.434203)"/><use xlink:href="#Cmmi10-37" transform="translate(57.744557 41.723438) scale(0.7)"/><use xlink:href="#Cmmi10-1d" transform="translate(81.841237 41.723438) scale(0.7)"/><use xlink:href="#Cmmi10-30" transform="translate(125.386158 41.723438) scale(0.7)"/><use xlink:href="#Cmsy10-c" transform="translate(176.36542 0.434203)"/><use xlink:href="#Cmr10-28" transform="translate(296.365477 0.434203)"/></g></g><g id="patch_5"><path d="M 54.669913 112.459826 
+Q 64.086261 112.459826 73.502609 112.459826 
+" style="fill: none"/><path d="M 69.102609 110.259826 
+L 73.502609 112.459826 
+L 69.102609 114.659826 
+z
+" style="fill: var(--f-c1)"/></g><g id="patch_6"><path d="M 112.946567 185.422096 
+Q 111.168 185.422096 109.389433 185.422096 
+" style="fill: none"/><path d="M 113.789433 187.622096 
+L 109.389433 185.422096 
+L 113.789433 183.222096 
+z
+" style="fill: var(--f-c1)"/></g><g id="line2d_4"><defs><path id="mc7c4f006b0" d="M -3 3 
+L 3 -3 
+M -3 -3 
+L 3 3 
+" style="stroke: var(--f-c2); stroke-width: 1.6"/></defs><g clip-path="url(#p13a15768eb)"><use xlink:href="#mc7c4f006b0" x="111.168" y="91.273043" style="fill: var(--f-c2); stroke: var(--f-c2); stroke-width: 1.6"/></g></g></g><g id="axes_2"><g id="patch_7"><path d="M 247.104 192.498783 
+L 463.68 192.498783 
+L 463.68 8.88 
+L 247.104 8.88 
+L 247.104 192.498783 
+z
+" style="fill: none"/></g><g id="matplotlib.axis_3"/><g id="matplotlib.axis_4"/><g id="patch_8"><path d="M 247.104 112.459826 
+Q 355.392 112.459826 462.785573 112.459826 
+" style="fill: none; stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/><path d="M 459.585573 110.859826 
+L 462.785573 112.459826 
+L 459.585573 114.059826 
+z
+" style="fill: var(--f-mut); stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/></g><g id="patch_9"><path d="M 355.392 192.498783 
+Q 355.392 100.689391 355.392 9.774427 
+" style="fill: none; stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/><path d="M 353.792 12.974427 
+L 355.392 9.774427 
+L 356.992 12.974427 
+z
+" style="fill: var(--f-mut); stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/></g><g id="line2d_5"><path d="M 355.392 91.273043 
+L 353.120493 88.582658 
+L 355.392 85.892273 
+L 357.663507 83.201888 
+L 355.392 80.511503 
+L 353.120493 77.821118 
+L 355.392 75.130733 
+L 357.663507 72.440348 
+L 355.392 69.749963 
+L 353.120493 67.059578 
+L 355.392 64.369193 
+L 357.663507 61.678807 
+L 355.392 58.988422 
+L 353.120493 56.298037 
+L 355.392 53.607652 
+L 357.663507 50.917267 
+L 355.392 48.226882 
+L 353.120493 45.536497 
+L 355.392 42.846112 
+L 357.663507 40.155727 
+L 355.392 37.465342 
+L 353.120493 34.774957 
+L 355.392 32.084571 
+L 357.663507 29.394186 
+L 355.392 26.703801 
+L 353.120493 24.013416 
+L 355.392 21.323031 
+L 357.663507 18.632646 
+L 355.392 15.942261 
+" clip-path="url(#pb2741f8cab)" style="fill: none; stroke: var(--f-c2); stroke-linejoin: miter"/></g><g id="line2d_6"><path d="M 347.388104 15.942261 
+L 347.388104 91.273043 
+L 347.388104 91.273043 
+L 347.435024 92.138417 
+L 347.575231 92.993644 
+L 347.807083 93.8287 
+L 348.127861 94.633792 
+L 348.533805 95.399483 
+L 349.020154 96.116795 
+L 349.581208 96.777318 
+L 350.210388 97.373309 
+L 350.900317 97.89778 
+L 351.642908 98.344582 
+L 352.429453 98.708476 
+L 353.250731 98.985197 
+L 354.097114 99.1715 
+L 354.958678 99.265201 
+L 355.825322 99.265201 
+L 356.686886 99.1715 
+L 357.533269 98.985197 
+L 358.354547 98.708476 
+L 359.141092 98.344582 
+L 359.883683 97.89778 
+L 360.573612 97.373309 
+L 361.202792 96.777318 
+L 361.763846 96.116795 
+L 362.250195 95.399483 
+L 362.656139 94.633792 
+L 362.976917 93.8287 
+L 363.208769 92.993644 
+L 363.348976 92.138417 
+L 363.395896 91.273043 
+L 363.395896 91.273043 
+L 363.395896 15.942261 
+" clip-path="url(#pb2741f8cab)" style="fill: none; stroke: var(--f-c1); stroke-width: 1.8; stroke-linecap: round"/></g><g id="line2d_7"><path d="M 265.936696 112.459826 
+L 444.847304 112.459826 
+" clip-path="url(#pb2741f8cab)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: var(--f-c1); stroke-linecap: round"/></g><g id="text_6"><g style="fill: var(--f-ink)" transform="translate(463.68 115.519826) scale(0.1 -0.1)"><use xlink:href="#LMRoman8-Regular-67" transform="translate(0 0.6875)"/><use xlink:href="#LMRoman8-Regular-67" transform="translate(35.399963 0.6875)"/><use xlink:href="#Cmr10-69" transform="translate(70.799927 0.6875)"/><use xlink:href="#Cmr10-82" transform="translate(144.383911 0.6875)"/><use xlink:href="#Cmmi10-30" transform="translate(205.435724 0.6875)"/></g></g><g id="text_7"><g style="fill: var(--f-ink)" transform="translate(346.742 7.73) scale(0.1 -0.1)"><use xlink:href="#Cmr10-79" transform="translate(0 0.6875)"/><use xlink:href="#Cmr10-38" transform="translate(36.083984 0.6875)"/><use xlink:href="#Cmmi10-30" transform="translate(136.051813 0.6875)"/></g><g style="fill: var(--f-ink)" transform="translate(355.392 7.38) scale(0.1 -0.1)"/></g><g id="text_8"><g style="fill: var(--f-ink)" transform="translate(362.925078 101.822765) scale(0.09 -0.09)"><use xlink:href="#Cmmi10-37" transform="translate(0 0.890625)"/><use xlink:href="#Cmmi10-36" transform="translate(34.423828 0.890625)"/></g></g><g id="text_9"><g style="fill: var(--f-ink)" transform="translate(249.458087 19.294087) scale(0.1 -0.1)"><defs><path id="LMRoman8-Regular-23" d="M 3546 1382 
+C 3546 2189 2886 2822 2106 2822 
+C 1600 2822 1286 2547 1178 2432 
+L 1178 4442 
+L 224 4371 
+L 224 4160 
+C 659 4160 710 4115 710 3802 
+L 710 0 
+L 909 0 
+L 1139 397 
+C 1293 179 1594 -64 2029 -64 
+C 2842 -64 3546 563 3546 1382 
+z
+M 2976 1389 
+C 2976 1242 2976 787 2746 486 
+C 2515 198 2214 115 2003 115 
+C 1696 115 1440 275 1274 525 
+C 1197 646 1197 653 1197 774 
+L 1197 2022 
+C 1197 2144 1197 2157 1293 2272 
+C 1478 2509 1779 2643 2067 2643 
+C 2400 2643 2650 2445 2778 2253 
+C 2886 2080 2976 1856 2976 1389 
+z
+" transform="scale(0.015625)"/><path id="Cmmi10-6b" d="M 531 -128 
+Q 531 -47 616 -6 
+L 4013 1600 
+L 594 3219 
+Q 531 3238 531 3328 
+Q 531 3372 567 3414 
+Q 603 3456 659 3456 
+Q 672 3456 709 3444 
+L 4384 1709 
+Q 4441 1681 4441 1600 
+Q 4441 1516 4366 1484 
+L 709 -244 
+Q 672 -256 659 -256 
+Q 603 -256 567 -214 
+Q 531 -172 531 -128 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#LMRoman8-Regular-55"/><use xlink:href="#LMRoman8-Regular-23" transform="translate(41.299957 0)"/><use xlink:href="#LMRoman8-Regular-56" transform="translate(100.299896 0)"/><use xlink:href="#LMRoman8-Regular-67" transform="translate(141.599854 0)"/><use xlink:href="#Cmmi10-1d" transform="translate(176.999817 0)"/><use xlink:href="#Cmmi10-6b" transform="translate(259.206905 0)"/><use xlink:href="#Cmr10-28" transform="translate(356.892509 0)"/></g></g><g id="patch_10"><path d="M 308.310261 106.810017 
+Q 321.257739 91.97927 333.616991 77.822309 
+" style="fill: none; stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/><path d="M 330.720905 79.010876 
+L 333.616991 77.822309 
+L 332.830193 80.852317 
+z
+" style="fill: var(--f-mut); stroke: var(--f-mut); stroke-width: 0.8; stroke-linecap: round"/></g><g id="text_10"><g style="fill: var(--f-ink)" transform="translate(315.015026 54.520565) scale(0.09 -0.09)"><defs><path id="Cmr10-4c" d="M 481 1472 
+Q 428 1472 393 1512 
+Q 359 1553 359 1600 
+Q 359 1647 393 1687 
+Q 428 1728 481 1728 
+L 2363 1728 
+L 2363 3616 
+Q 2363 3666 2400 3698 
+Q 2438 3731 2491 3731 
+Q 2538 3731 2578 3698 
+Q 2619 3666 2619 3616 
+L 2619 1728 
+L 4500 1728 
+Q 4547 1728 4581 1687 
+Q 4616 1647 4616 1600 
+Q 4616 1553 4581 1512 
+Q 4547 1472 4500 1472 
+L 2619 1472 
+L 2619 -416 
+Q 2619 -466 2578 -498 
+Q 2538 -531 2491 -531 
+Q 2438 -531 2400 -498 
+Q 2363 -466 2363 -416 
+L 2363 1472 
+L 481 1472 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-31" d="M 319 0 
+L 319 172 
+Q 319 188 331 206 
+L 1325 1306 
+Q 1550 1550 1690 1715 
+Q 1831 1881 1968 2097 
+Q 2106 2313 2186 2536 
+Q 2266 2759 2266 3009 
+Q 2266 3272 2169 3511 
+Q 2072 3750 1880 3894 
+Q 1688 4038 1416 4038 
+Q 1138 4038 916 3870 
+Q 694 3703 603 3438 
+Q 628 3444 672 3444 
+Q 816 3444 917 3347 
+Q 1019 3250 1019 3097 
+Q 1019 2950 917 2848 
+Q 816 2747 672 2747 
+Q 522 2747 420 2851 
+Q 319 2956 319 3097 
+Q 319 3338 409 3548 
+Q 500 3759 670 3923 
+Q 841 4088 1055 4175 
+Q 1269 4263 1509 4263 
+Q 1875 4263 2190 4108 
+Q 2506 3953 2690 3670 
+Q 2875 3388 2875 3009 
+Q 2875 2731 2753 2481 
+Q 2631 2231 2440 2026 
+Q 2250 1822 1953 1562 
+Q 1656 1303 1563 1216 
+L 838 519 
+L 1453 519 
+Q 1906 519 2211 526 
+Q 2516 534 2534 550 
+Q 2609 631 2688 1141 
+L 2875 1141 
+L 2694 0 
+L 319 0 
+z
+" transform="scale(0.015625)"/><path id="Cmmi10-24" d="M 647 109 
+Q 647 144 672 213 
+Q 850 584 1004 942 
+Q 1159 1300 1282 1639 
+Q 1406 1978 1509 2363 
+L 1100 2363 
+Q 866 2363 662 2216 
+Q 459 2069 325 1844 
+Q 313 1819 288 1819 
+L 213 1819 
+Q 153 1819 153 1881 
+Q 153 1894 166 1919 
+Q 375 2275 614 2517 
+Q 853 2759 1153 2759 
+L 3475 2759 
+Q 3541 2759 3587 2715 
+Q 3634 2672 3634 2597 
+Q 3634 2503 3567 2433 
+Q 3500 2363 3406 2363 
+L 2591 2363 
+Q 2488 1859 2478 1381 
+Q 2478 766 2694 269 
+Q 2713 231 2713 191 
+Q 2713 122 2672 62 
+Q 2631 3 2567 -34 
+Q 2503 -72 2431 -72 
+Q 2263 -72 2200 203 
+Q 2138 478 2138 738 
+Q 2138 1103 2200 1442 
+Q 2263 1781 2400 2363 
+L 1703 2363 
+Q 1197 313 1094 103 
+Q 1003 -72 844 -72 
+Q 766 -72 706 -20 
+Q 647 31 647 109 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-6" d="M 347 0 
+Q 294 0 294 50 
+Q 297 56 298 59 
+Q 300 63 300 72 
+L 2503 4513 
+Q 2531 4581 2619 4581 
+L 2706 4581 
+Q 2794 4581 2822 4513 
+L 5025 72 
+Q 5028 66 5029 61 
+Q 5031 56 5031 50 
+Q 5031 0 4978 0 
+L 347 0 
+z
+M 769 513 
+L 4141 513 
+L 2456 3909 
+L 769 513 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmmi10-3" transform="translate(0 0.606078)"/><use xlink:href="#Cmr10-4c" transform="translate(57.744557 41.895313) scale(0.7)"/><use xlink:href="#Cmr10-31" transform="translate(112.12444 41.895313) scale(0.7)"/><use xlink:href="#Cmmi10-24" transform="translate(147.12444 41.895313) scale(0.7)"/><use xlink:href="#Cmmi10-37" transform="translate(187.012135 41.895313) scale(0.7)"/><use xlink:href="#Cmr10-6" transform="translate(211.108815 41.895313) scale(0.7)"/></g></g><g id="text_11"><g style="fill: var(--f-ink)" transform="translate(370.928974 54.520565) scale(0.09 -0.09)"><defs><path id="Cmsy10-11" d="M 653 1472 
+Q 600 1472 565 1512 
+Q 531 1553 531 1600 
+Q 531 1647 565 1687 
+Q 600 1728 653 1728 
+L 4325 1728 
+Q 4375 1728 4408 1687 
+Q 4441 1647 4441 1600 
+Q 4441 1553 4408 1512 
+Q 4375 1472 4325 1472 
+L 653 1472 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmmi10-3" transform="translate(0 0.606078)"/><use xlink:href="#Cmsy10-11" transform="translate(57.744557 41.895313) scale(0.7)"/><use xlink:href="#Cmr10-31" transform="translate(112.12444 41.895313) scale(0.7)"/><use xlink:href="#Cmmi10-24" transform="translate(147.12444 41.895313) scale(0.7)"/><use xlink:href="#Cmmi10-37" transform="translate(187.012135 41.895313) scale(0.7)"/><use xlink:href="#Cmr10-6" transform="translate(211.108815 41.895313) scale(0.7)"/></g></g><g id="patch_11"><path d="M 347.388104 41.837217 
+Q 347.388104 50.076522 347.388104 58.315826 
+" style="fill: none"/><path d="M 349.588104 53.915826 
+L 347.388104 58.315826 
+L 345.188104 53.915826 
+z
+" style="fill: var(--f-c1)"/></g><g id="patch_12"><path d="M 363.395896 58.315826 
+Q 363.395896 50.076522 363.395896 41.837217 
+" style="fill: none"/><path d="M 361.195896 46.237217 
+L 363.395896 41.837217 
+L 365.595896 46.237217 
+z
+" style="fill: var(--f-c1)"/></g><g id="line2d_8"><g clip-path="url(#pb2741f8cab)"><use xlink:href="#mc7c4f006b0" x="355.392" y="91.273043" style="fill: var(--f-c2); stroke: var(--f-c2); stroke-width: 1.6"/></g></g></g></g><defs><clipPath id="p13a15768eb"><rect x="2.88" y="8.88" width="216.576" height="183.618783"/></clipPath><clipPath id="pb2741f8cab"><rect x="247.104" y="8.88" width="216.576" height="183.618783"/></clipPath></defs></svg><figcaption><span class="fig-n">Figure 1.3.</span> The Fourier transform <a class="ref" href="#w1-eq-28">(1.28)</a> by contour deformation in the complex <span class="m">t</span>-plane. The integrand has a branch point at <span class="m">t=i\eps</span> with a cut running up the imaginary axis. (a) For <span class="m">\omega&lt;0</span> the contour closes in the lower half-plane and the integral vanishes. (b) For <span class="m">\omega&gt;0</span> the contour wraps the cut; the two sides differ by the phases <span class="m">e^{\mp2\pi i\Delta}</span>.</figcaption></figure>
+<p>Both computations teach the same lesson: <em>the support of the Fourier transform is dictated by the half-plane of analyticity, and its value by the discontinuity across the cut.</em></p>
+<p><span class="runin">Positivity.</span> The right-hand side of <a class="ref" href="#w1-eq-28">(1.28)</a> is a positive measure if and only if <span class="m">\Delta&gt;0</span>, or <span class="m">\Delta=0</span> where it degenerates to <span class="m">2\pi\delta(\omega)</span>, the identity operator. For <span class="m">\Delta&lt;0</span> the Wightman function is still a tempered distribution, but it is not the two-point function of any operator on a Hilbert space with positive norm. The condition <span class="m">\Delta\ge0</span> is the <em>unitarity bound</em> in one dimension, and we have now seen it three times: as positivity of <span class="m">\rho</span>, as reflection positivity (Example <a class="ref" href="#w1-thm-4">1.4</a>), and as positivity of the Fourier transform of the Wightman function. In <a href="week03.html">Week 3</a> the last version will give the unitarity bounds of conformal field theory in any dimension.</p>
+<figure class="widget" id="w1-wid-w1-ieps" data-widget="w1-ieps"><div class="widget-head"><span class="widget-tag">Interactive</span> The <span class="m">i\eps</span> regulator in time and in frequency</div><div class="stage"></div><figcaption>Left: real and imaginary parts of <span class="m">(\eps+it)^{-2\Delta}</span>. As <span class="m">\eps\to0</span> the function develops a violent singularity at <span class="m">t=0</span>. Right: its Fourier transform <span class="m">2\pi\,\omega^{2\Delta-1}e^{-\eps\omega}\theta(\omega)/\Gamma(2\Delta)</span>, which converges quietly to the spectral density. Lower <span class="m">\Delta</span> below zero and watch the density turn negative.</figcaption></figure>
+<figure class="fig" id="w1-fig-w01-wightman" style="--w:95%"><svg viewBox="0 0 458.823281 178.56" role="img" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs></defs><g id="figure_1"><g id="patch_1"><path d="M 0 178.56 
+L 458.823281 178.56 
+L 458.823281 0 
+L 0 0 
+L 0 178.56 
+z
+" style="fill: none"/></g><g id="axes_1"><g id="patch_2"><path d="M 36.613438 146.68 
+L 215.909375 146.68 
+L 215.909375 6.3055 
+L 36.613438 6.3055 
+L 36.613438 146.68 
+z
+" style="fill: none"/></g><g id="matplotlib.axis_1"><g id="xtick_1"><g id="line2d_1"><defs><path id="mec3bbc874b" d="M 0 0 
+L 0 3 
+" style="stroke: var(--f-ink); stroke-width: 0.8"/></defs><g><use xlink:href="#mec3bbc874b" x="44.763253" y="146.68" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_1"><g style="fill: var(--f-ink)" transform="translate(38.996534 160.031) scale(0.085 -0.085)"><defs><path id="LMRoman8-Regular-190" d="M 4902 1600 
+C 4902 1747 4749 1747 4653 1747 
+L 627 1747 
+C 531 1747 378 1747 378 1600 
+C 378 1453 506 1453 602 1453 
+L 4678 1453 
+C 4774 1453 4902 1453 4902 1600 
+z
+" transform="scale(0.015625)"/><path id="LMRoman8-Regular-6b" d="M 3053 1146 
+L 2854 1146 
+C 2835 1018 2784 698 2707 576 
+C 2669 525 2182 525 2080 525 
+L 941 525 
+L 1805 1306 
+C 1907 1402 2176 1613 2278 1702 
+C 2675 2067 3053 2419 3053 3002 
+C 3053 3763 2413 4256 1613 4256 
+C 845 4256 339 3674 339 3104 
+C 339 2790 589 2746 678 2746 
+C 813 2746 1011 2842 1011 3085 
+C 1011 3418 691 3418 614 3418 
+C 800 3885 1229 4045 1542 4045 
+C 2138 4045 2445 3539 2445 3002 
+C 2445 2336 1978 1850 1222 1075 
+L 416 243 
+C 339 173 339 160 339 0 
+L 2867 0 
+L 3053 1146 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#LMRoman8-Regular-190"/><use xlink:href="#LMRoman8-Regular-6b" transform="translate(82.59375 0)"/></g></g></g><g id="xtick_2"><g id="line2d_2"><g><use xlink:href="#mec3bbc874b" x="85.51233" y="146.68" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_2"><g style="fill: var(--f-ink)" transform="translate(79.745611 160.031) scale(0.085 -0.085)"><defs><path id="LMRoman8-Regular-52" d="M 2861 0 
+L 2861 211 
+L 2637 211 
+C 2029 211 2010 288 2010 525 
+L 2010 4077 
+C 2010 4250 1997 4256 1824 4256 
+C 1562 4000 1222 3846 614 3846 
+L 614 3635 
+C 787 3635 1133 3635 1504 3808 
+L 1504 525 
+C 1504 288 1485 211 877 211 
+L 653 211 
+L 653 0 
+C 915 19 1466 19 1754 19 
+C 2042 19 2598 19 2861 0 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#LMRoman8-Regular-190"/><use xlink:href="#LMRoman8-Regular-52" transform="translate(82.59375 0)"/></g></g></g><g id="xtick_3"><g id="line2d_3"><g><use xlink:href="#mec3bbc874b" x="126.261406" y="146.68" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_3"><g style="fill: var(--f-ink)" transform="translate(124.004922 160.031) scale(0.085 -0.085)"><defs><path id="LMRoman8-Regular-79" d="M 3130 2042 
+C 3130 2726 3059 3142 2848 3552 
+C 2566 4115 2048 4256 1696 4256 
+C 890 4256 595 3654 506 3475 
+C 275 3008 262 2374 262 2042 
+C 262 1619 282 973 589 461 
+C 883 -13 1357 -134 1696 -134 
+C 2003 -134 2554 -38 2874 595 
+C 3110 1056 3130 1626 3130 2042 
+z
+M 2560 2118 
+C 2560 1741 2560 1165 2483 806 
+C 2349 134 1907 45 1696 45 
+C 1478 45 1037 147 902 819 
+C 832 1184 832 1786 832 2118 
+C 832 2560 832 3008 902 3360 
+C 1037 4013 1536 4077 1696 4077 
+C 1914 4077 2355 3968 2483 3386 
+C 2560 3034 2560 2554 2560 2118 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#LMRoman8-Regular-79"/></g></g></g><g id="xtick_4"><g id="line2d_4"><g><use xlink:href="#mec3bbc874b" x="167.010483" y="146.68" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_4"><g style="fill: var(--f-ink)" transform="translate(164.753999 160.031) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-52"/></g></g></g><g id="xtick_5"><g id="line2d_5"><g><use xlink:href="#mec3bbc874b" x="207.75956" y="146.68" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_5"><g style="fill: var(--f-ink)" transform="translate(205.503075 160.031) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-6b"/></g></g></g><g id="text_6"><g style="fill: var(--f-ink)" transform="translate(124.411406 173.74) scale(0.1 -0.1)"><defs><path id="Cmmi10-30" d="M 397 519 
+Q 397 613 416 697 
+L 878 2534 
+L 206 2534 
+Q 141 2534 141 2619 
+Q 166 2759 225 2759 
+L 934 2759 
+L 1191 3803 
+Q 1216 3888 1291 3947 
+Q 1366 4006 1459 4006 
+Q 1541 4006 1595 3957 
+Q 1650 3909 1650 3828 
+Q 1650 3809 1648 3798 
+Q 1647 3788 1644 3775 
+L 1388 2759 
+L 2047 2759 
+Q 2113 2759 2113 2675 
+Q 2109 2659 2100 2621 
+Q 2091 2584 2075 2559 
+Q 2059 2534 2028 2534 
+L 1331 2534 
+L 872 684 
+Q 825 503 825 372 
+Q 825 97 1013 97 
+Q 1294 97 1511 361 
+Q 1728 625 1844 941 
+Q 1869 978 1894 978 
+L 1972 978 
+Q 1997 978 2012 961 
+Q 2028 944 2028 922 
+Q 2028 909 2022 903 
+Q 1881 516 1612 222 
+Q 1344 -72 997 -72 
+Q 744 -72 570 93 
+Q 397 259 397 519 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmmi10-30" transform="translate(0 0.40625)"/></g></g></g><g id="matplotlib.axis_2"><g id="ytick_1"><g id="line2d_6"><defs><path id="mbc7660c3cb" d="M 0 0 
+L -3 0 
+" style="stroke: var(--f-ink); stroke-width: 0.8"/></defs><g><use xlink:href="#mbc7660c3cb" x="36.613438" y="125.883778" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_7"><g style="fill: var(--f-ink)" transform="translate(18.58 129.309278) scale(0.085 -0.085)"><defs><path id="LMRoman8-Regular-38" d="M 3053 1280 
+C 3053 2022 2515 2682 1760 2682 
+C 1440 2682 1139 2579 896 2362 
+L 896 3597 
+C 979 3571 1235 3507 1504 3507 
+C 2304 3507 2790 4070 2790 4166 
+C 2790 4237 2746 4256 2714 4256 
+C 2714 4256 2688 4256 2630 4224 
+C 2381 4128 2086 4051 1741 4051 
+C 1363 4051 1050 4147 851 4224 
+C 787 4256 768 4256 768 4256 
+C 685 4256 685 4186 685 4070 
+L 685 2195 
+C 685 2080 685 2003 787 2003 
+C 838 2003 858 2029 890 2080 
+C 966 2176 1210 2502 1754 2502 
+C 2112 2502 2285 2208 2342 2086 
+C 2451 1856 2464 1562 2464 1312 
+C 2464 1075 2458 730 2278 448 
+C 2157 256 1901 58 1562 58 
+C 1146 58 736 320 589 736 
+C 608 730 653 730 653 730 
+C 832 730 973 845 973 1043 
+C 973 1280 787 1363 659 1363 
+C 544 1363 339 1299 339 1024 
+C 339 448 838 -134 1574 -134 
+C 2374 -134 3053 486 3053 1280 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#LMRoman8-Regular-190"/><use xlink:href="#LMRoman8-Regular-38" transform="translate(82.59375 0)"/></g></g></g><g id="ytick_2"><g id="line2d_7"><g><use xlink:href="#mbc7660c3cb" x="36.613438" y="99.8885" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_8"><g style="fill: var(--f-ink)" transform="translate(25.600469 103.314) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-79"/></g></g></g><g id="ytick_3"><g id="line2d_8"><g><use xlink:href="#mbc7660c3cb" x="36.613438" y="73.893222" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_9"><g style="fill: var(--f-ink)" transform="translate(25.600469 77.318722) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-38"/></g></g></g><g id="ytick_4"><g id="line2d_9"><g><use xlink:href="#mbc7660c3cb" x="36.613438" y="47.897944" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_10"><g style="fill: var(--f-ink)" transform="translate(21.0875 51.323444) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-52"/><use xlink:href="#LMRoman8-Regular-79" transform="translate(53.09375 0)"/></g></g></g><g id="ytick_5"><g id="line2d_10"><g><use xlink:href="#mbc7660c3cb" x="36.613438" y="21.902667" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_11"><g style="fill: var(--f-ink)" transform="translate(21.0875 25.328167) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-52"/><use xlink:href="#LMRoman8-Regular-38" transform="translate(53.09375 0)"/></g></g></g><g id="text_12"><g style="fill: var(--f-ink)" transform="translate(12.08 99.69275) rotate(-90) scale(0.1 -0.1)"><defs><path id="Cmr10-77" d="M 1984 -1588 
+Q 1628 -1306 1370 -942 
+Q 1113 -578 948 -165 
+Q 784 247 703 697 
+Q 622 1147 622 1600 
+Q 622 2059 703 2509 
+Q 784 2959 951 3375 
+Q 1119 3791 1378 4153 
+Q 1638 4516 1984 4788 
+Q 1984 4800 2016 4800 
+L 2075 4800 
+Q 2094 4800 2109 4783 
+Q 2125 4766 2125 4744 
+Q 2125 4716 2113 4703 
+Q 1800 4397 1592 4047 
+Q 1384 3697 1257 3301 
+Q 1131 2906 1075 2482 
+Q 1019 2059 1019 1600 
+Q 1019 -434 2106 -1491 
+Q 2125 -1509 2125 -1544 
+Q 2125 -1559 2108 -1579 
+Q 2091 -1600 2075 -1600 
+L 2016 -1600 
+Q 1984 -1600 1984 -1588 
+z
+" transform="scale(0.015625)"/><path id="Cmmi10-36" d="M 788 903 
+Q 788 688 866 503 
+Q 944 319 1101 208 
+Q 1259 97 1472 97 
+Q 1616 97 1778 159 
+Q 1941 222 2080 297 
+Q 2219 372 2222 372 
+Q 2256 372 2276 333 
+Q 2297 294 2297 256 
+Q 2297 222 2278 213 
+Q 1878 -72 1466 -72 
+Q 1128 -72 856 86 
+Q 584 244 436 525 
+Q 288 806 288 1141 
+Q 288 1472 422 1770 
+Q 556 2069 793 2291 
+Q 1031 2513 1331 2636 
+Q 1631 2759 1959 2759 
+L 2322 2759 
+Q 2419 2759 2419 2663 
+Q 2419 2609 2383 2571 
+Q 2347 2534 2297 2534 
+L 1947 2534 
+Q 1691 2534 1483 2421 
+Q 1275 2309 1134 2109 
+Q 994 1909 916 1656 
+L 2047 1656 
+Q 2091 1656 2117 1629 
+Q 2144 1603 2144 1563 
+Q 2144 1509 2109 1471 
+Q 2075 1434 2022 1434 
+L 856 1434 
+Q 788 1103 788 903 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-4c" d="M 481 1472 
+Q 428 1472 393 1512 
+Q 359 1553 359 1600 
+Q 359 1647 393 1687 
+Q 428 1728 481 1728 
+L 2363 1728 
+L 2363 3616 
+Q 2363 3666 2400 3698 
+Q 2438 3731 2491 3731 
+Q 2538 3731 2578 3698 
+Q 2619 3666 2619 3616 
+L 2619 1728 
+L 4500 1728 
+Q 4547 1728 4581 1687 
+Q 4616 1647 4616 1600 
+Q 4616 1553 4581 1512 
+Q 4547 1472 4500 1472 
+L 2619 1472 
+L 2619 -416 
+Q 2619 -466 2578 -498 
+Q 2538 -531 2491 -531 
+Q 2438 -531 2400 -498 
+Q 2363 -466 2363 -416 
+L 2363 1472 
+L 481 1472 
+z
+" transform="scale(0.015625)"/><path id="Cmmi10-37" d="M 500 459 
+Q 500 578 550 709 
+L 1069 2088 
+Q 1153 2322 1153 2472 
+Q 1153 2663 1013 2663 
+Q 759 2663 595 2402 
+Q 431 2141 353 1819 
+Q 341 1778 300 1778 
+L 225 1778 
+Q 172 1778 172 1838 
+L 172 1856 
+Q 275 2238 487 2533 
+Q 700 2828 1025 2828 
+Q 1253 2828 1411 2678 
+Q 1569 2528 1569 2297 
+Q 1569 2178 1516 2047 
+L 997 672 
+Q 909 459 909 288 
+Q 909 97 1056 97 
+Q 1306 97 1473 364 
+Q 1641 631 1709 941 
+Q 1722 978 1759 978 
+L 1838 978 
+Q 1863 978 1878 961 
+Q 1894 944 1894 922 
+Q 1894 916 1888 903 
+Q 1800 541 1583 234 
+Q 1366 -72 1044 -72 
+Q 819 -72 659 83 
+Q 500 238 500 459 
+z
+M 1222 3878 
+Q 1222 4013 1334 4122 
+Q 1447 4231 1581 4231 
+Q 1691 4231 1761 4164 
+Q 1831 4097 1831 3994 
+Q 1831 3850 1717 3742 
+Q 1603 3634 1466 3634 
+Q 1363 3634 1292 3704 
+Q 1222 3775 1222 3878 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-44" d="M 416 -1600 
+Q 359 -1600 359 -1544 
+Q 359 -1516 372 -1503 
+Q 1466 -434 1466 1600 
+Q 1466 3634 384 4691 
+Q 359 4706 359 4744 
+Q 359 4766 376 4783 
+Q 394 4800 416 4800 
+L 475 4800 
+Q 494 4800 506 4788 
+Q 966 4425 1272 3906 
+Q 1578 3388 1720 2800 
+Q 1863 2213 1863 1600 
+Q 1863 1147 1786 708 
+Q 1709 269 1542 -157 
+Q 1375 -584 1119 -945 
+Q 863 -1306 506 -1588 
+Q 494 -1600 475 -1600 
+L 416 -1600 
+z
+" transform="scale(0.015625)"/><path id="Cmsy10-11" d="M 653 1472 
+Q 600 1472 565 1512 
+Q 531 1553 531 1600 
+Q 531 1647 565 1687 
+Q 600 1728 653 1728 
+L 4325 1728 
+Q 4375 1728 4408 1687 
+Q 4441 1647 4441 1600 
+Q 4441 1553 4408 1512 
+Q 4375 1472 4325 1472 
+L 653 1472 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-31" d="M 319 0 
+L 319 172 
+Q 319 188 331 206 
+L 1325 1306 
+Q 1550 1550 1690 1715 
+Q 1831 1881 1968 2097 
+Q 2106 2313 2186 2536 
+Q 2266 2759 2266 3009 
+Q 2266 3272 2169 3511 
+Q 2072 3750 1880 3894 
+Q 1688 4038 1416 4038 
+Q 1138 4038 916 3870 
+Q 694 3703 603 3438 
+Q 628 3444 672 3444 
+Q 816 3444 917 3347 
+Q 1019 3250 1019 3097 
+Q 1019 2950 917 2848 
+Q 816 2747 672 2747 
+Q 522 2747 420 2851 
+Q 319 2956 319 3097 
+Q 319 3338 409 3548 
+Q 500 3759 670 3923 
+Q 841 4088 1055 4175 
+Q 1269 4263 1509 4263 
+Q 1875 4263 2190 4108 
+Q 2506 3953 2690 3670 
+Q 2875 3388 2875 3009 
+Q 2875 2731 2753 2481 
+Q 2631 2231 2440 2026 
+Q 2250 1822 1953 1562 
+Q 1656 1303 1563 1216 
+L 838 519 
+L 1453 519 
+Q 1906 519 2211 526 
+Q 2516 534 2534 550 
+Q 2609 631 2688 1141 
+L 2875 1141 
+L 2694 0 
+L 319 0 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-6" d="M 347 0 
+Q 294 0 294 50 
+Q 297 56 298 59 
+Q 300 63 300 72 
+L 2503 4513 
+Q 2531 4581 2619 4581 
+L 2706 4581 
+Q 2794 4581 2822 4513 
+L 5025 72 
+Q 5028 66 5029 61 
+Q 5031 56 5031 50 
+Q 5031 0 4978 0 
+L 347 0 
+z
+M 769 513 
+L 4141 513 
+L 2456 3909 
+L 769 513 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmr10-77" transform="translate(0 0.606078)"/><use xlink:href="#Cmmi10-36" transform="translate(38.818359 0.606078)"/><use xlink:href="#Cmr10-4c" transform="translate(99.296932 0.606078)"/><use xlink:href="#Cmmi10-37" transform="translate(196.982536 0.606078)"/><use xlink:href="#Cmmi10-30" transform="translate(231.406364 0.606078)"/><use xlink:href="#Cmr10-44" transform="translate(267.490349 0.606078)"/><use xlink:href="#Cmsy10-11" transform="translate(310.312999 41.895313) scale(0.7)"/><use xlink:href="#Cmr10-31" transform="translate(364.692882 41.895313) scale(0.7)"/><use xlink:href="#Cmr10-6" transform="translate(399.692882 41.895313) scale(0.7)"/></g></g></g><g id="line2d_11"><path d="M 44.763253 100.727407 
+L 81.196122 100.95549 
+L 88.80896 100.763286 
+L 93.838871 100.42394 
+L 97.645291 99.951132 
+L 100.636049 99.368588 
+L 103.218976 98.647029 
+L 105.530016 97.767437 
+L 107.569169 96.75431 
+L 109.472379 95.562298 
+L 111.375588 94.091762 
+L 113.278798 92.313713 
+L 115.182008 90.225993 
+L 117.628991 87.172909 
+L 121.571354 82.212326 
+L 122.930789 80.862348 
+L 124.018338 80.049426 
+L 124.969943 79.577355 
+L 125.921547 79.354171 
+L 126.737209 79.370226 
+L 127.688813 79.629993 
+L 128.640418 80.135914 
+L 129.727967 80.982182 
+L 131.087402 82.363633 
+L 132.854668 84.510749 
+L 138.156466 91.15703 
+L 140.195619 93.242184 
+L 142.098829 94.864059 
+L 144.002038 96.190754 
+L 146.041192 97.325531 
+L 148.216288 98.264621 
+L 150.527328 99.018669 
+L 153.246199 99.66186 
+L 156.372901 100.166374 
+L 160.315264 100.561943 
+L 165.345175 100.828512 
+L 172.550182 100.966339 
+L 184.649158 100.94346 
+L 207.75956 100.727407 
+L 207.75956 100.727407 
+" clip-path="url(#pa347460c35)" style="fill: none; stroke: var(--f-c1); stroke-width: 1.6; stroke-linecap: round"/></g><g id="line2d_12"><path d="M 44.763253 98.313075 
+L 58.357607 97.783964 
+L 68.553373 97.175842 
+L 76.574042 96.48253 
+L 83.099332 95.700663 
+L 88.537073 94.832149 
+L 93.295097 93.852788 
+L 97.645291 92.732929 
+L 101.995484 91.376011 
+L 112.19125 88.027394 
+L 113.958516 87.801565 
+L 115.317951 87.838044 
+L 116.541443 88.079219 
+L 117.764935 88.56285 
+L 118.852483 89.228896 
+L 119.940032 90.140326 
+L 121.163523 91.473059 
+L 122.522959 93.327307 
+L 124.018338 95.760779 
+L 126.329378 100.017048 
+L 129.048249 104.942274 
+L 130.679571 107.424014 
+L 132.039007 109.084755 
+L 133.262499 110.235973 
+L 134.485991 111.069575 
+L 135.709482 111.612764 
+L 136.932974 111.904095 
+L 138.29241 111.984955 
+L 139.787789 111.845966 
+L 141.690998 111.428943 
+L 144.409869 110.570704 
+L 154.877522 107.044071 
+L 159.227715 105.924212 
+L 163.849796 104.969713 
+L 169.01565 104.133729 
+L 174.997166 103.394233 
+L 182.202174 102.734116 
+L 191.038504 102.154849 
+L 202.321818 101.647113 
+L 207.75956 101.463925 
+L 207.75956 101.463925 
+" clip-path="url(#pa347460c35)" style="fill: none; stroke-dasharray: 4.8,3; stroke-dashoffset: 0; stroke: var(--f-c1); stroke-width: 1.2; stroke-linecap: round"/></g><g id="line2d_13"><path d="M 44.763253 101.029624 
+L 63.115631 101.48822 
+L 76.030267 102.021581 
+L 85.954146 102.646703 
+L 94.246702 103.388381 
+L 107.297282 104.638527 
+L 109.336435 104.53794 
+L 110.831814 104.246454 
+L 112.055306 103.780145 
+L 113.142854 103.105854 
+L 114.094459 102.229479 
+L 114.91012 101.187334 
+L 115.725782 99.788015 
+L 116.541443 97.920715 
+L 117.357104 95.442156 
+L 118.172766 92.170628 
+L 118.988427 87.883423 
+L 119.804088 82.323852 
+L 120.619749 75.229323 
+L 121.571354 64.753018 
+L 122.658902 49.973467 
+L 124.833999 18.931838 
+L 125.377773 13.808786 
+L 125.785604 11.404553 
+L 126.057491 10.58229 
+L 126.329378 10.416556 
+L 126.601265 10.912473 
+L 126.873152 12.05476 
+L 127.280983 14.899641 
+L 127.824757 20.498687 
+L 128.640418 31.538793 
+L 131.087402 66.398771 
+L 132.039007 76.528352 
+L 132.990612 84.335027 
+L 133.942216 90.169421 
+L 134.757878 93.918486 
+L 135.573539 96.768242 
+L 136.3892 98.92098 
+L 137.204861 100.538563 
+L 138.156466 101.916081 
+L 139.108071 102.886918 
+L 140.059676 103.561237 
+L 141.147224 104.070417 
+L 142.50666 104.435499 
+L 144.137982 104.616875 
+L 146.313079 104.608484 
+L 149.575724 104.347607 
+L 168.60782 102.497705 
+L 178.259811 101.933182 
+L 190.49473 101.45322 
+L 206.943898 101.045229 
+L 207.75956 101.029624 
+L 207.75956 101.029624 
+" clip-path="url(#pa347460c35)" style="fill: none; stroke: var(--f-c2); stroke-width: 1.6; stroke-linecap: round"/></g><g id="line2d_14"><path d="M 44.763253 98.457312 
+L 58.765438 97.958727 
+L 68.961203 97.383133 
+L 76.574042 96.741216 
+L 82.555558 96.022267 
+L 87.313581 95.236369 
+L 91.255944 94.3675 
+L 94.518589 93.43122 
+L 97.373404 92.383819 
+L 99.820387 91.252676 
+L 101.995484 90.003093 
+L 103.898694 88.660566 
+L 105.66596 87.142742 
+L 107.297282 85.44366 
+L 108.792661 83.566533 
+L 110.152097 81.527599 
+L 111.511532 79.096649 
+L 112.870967 76.185671 
+L 114.230403 72.69555 
+L 115.589838 68.531236 
+L 116.949274 63.645033 
+L 118.852483 55.860678 
+L 120.347862 50.045393 
+L 121.02758 48.142685 
+L 121.435411 47.443217 
+L 121.707298 47.225873 
+L 121.979185 47.248975 
+L 122.251072 47.550474 
+L 122.522959 48.169768 
+L 122.930789 49.781248 
+L 123.33862 52.324426 
+L 123.882394 57.344605 
+L 124.562112 66.406098 
+L 125.377773 81.05877 
+L 128.232588 137.367261 
+L 128.912305 145.185276 
+L 129.456079 149.257414 
+L 129.999854 151.607232 
+L 130.407684 152.414515 
+L 130.679571 152.571959 
+L 130.951458 152.470219 
+L 131.359289 151.911707 
+L 131.903063 150.582231 
+L 132.718724 147.777376 
+L 134.485991 140.499245 
+L 136.253257 133.599745 
+L 137.748636 128.661801 
+L 139.108071 124.912187 
+L 140.467506 121.781752 
+L 141.826942 119.170132 
+L 143.322321 116.785633 
+L 144.8177 114.811817 
+L 146.449022 113.029329 
+L 148.216288 111.440987 
+L 150.119498 110.039739 
+L 152.158651 108.812432 
+L 154.469691 107.682717 
+L 157.052619 106.667519 
+L 160.043376 105.73342 
+L 163.577909 104.871368 
+L 167.792158 104.084919 
+L 172.822069 103.381452 
+L 179.075472 102.742731 
+L 186.960198 102.173706 
+L 197.155963 101.673361 
+L 207.75956 101.319688 
+L 207.75956 101.319688 
+" clip-path="url(#pa347460c35)" style="fill: none; stroke-dasharray: 4.8,3; stroke-dashoffset: 0; stroke: var(--f-c2); stroke-width: 1.2; stroke-linecap: round"/></g><g id="line2d_15"><path d="M 36.613438 99.8885 
+L 215.909375 99.8885 
+" clip-path="url(#pa347460c35)" style="fill: none; stroke: var(--f-mut); stroke-width: 0.6; stroke-linecap: round"/></g><g id="patch_3"><path d="M 36.613438 146.68 
+L 36.613438 6.3055 
+" style="fill: none; stroke: var(--f-ink); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/></g><g id="patch_4"><path d="M 36.613438 146.68 
+L 215.909375 146.68 
+" style="fill: none; stroke: var(--f-ink); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/></g><g id="legend_1"><g id="line2d_16"><path d="M 159.299375 17.8315 
+L 166.099375 17.8315 
+L 172.899375 17.8315 
+" style="fill: none; stroke: var(--f-c1); stroke-width: 1.6; stroke-linecap: round"/></g><g id="text_13"><g style="fill: var(--f-ink)" transform="translate(179.699375 20.8065) scale(0.085 -0.085)"><defs><path id="Cmr10-29" d="M 481 850 
+Q 428 850 393 890 
+Q 359 931 359 978 
+Q 359 1031 393 1068 
+Q 428 1106 481 1106 
+L 4500 1106 
+Q 4547 1106 4581 1068 
+Q 4616 1031 4616 978 
+Q 4616 931 4581 890 
+Q 4547 850 4500 850 
+L 481 850 
+z
+M 481 2094 
+Q 428 2094 393 2131 
+Q 359 2169 359 2222 
+Q 359 2269 393 2309 
+Q 428 2350 481 2350 
+L 4500 2350 
+Q 4547 2350 4581 2309 
+Q 4616 2269 4616 2222 
+Q 4616 2169 4581 2131 
+Q 4547 2094 4500 2094 
+L 481 2094 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-28" d="M 1600 -141 
+Q 816 -141 533 504 
+Q 250 1150 250 2041 
+Q 250 2597 351 3087 
+Q 453 3578 754 3920 
+Q 1056 4263 1600 4263 
+Q 2022 4263 2290 4056 
+Q 2559 3850 2700 3523 
+Q 2841 3197 2892 2823 
+Q 2944 2450 2944 2041 
+Q 2944 1491 2842 1011 
+Q 2741 531 2444 195 
+Q 2147 -141 1600 -141 
+z
+M 1600 25 
+Q 1956 25 2131 390 
+Q 2306 756 2347 1200 
+Q 2388 1644 2388 2144 
+Q 2388 2625 2347 3031 
+Q 2306 3438 2132 3767 
+Q 1959 4097 1600 4097 
+Q 1238 4097 1063 3765 
+Q 888 3434 847 3029 
+Q 806 2625 806 2144 
+Q 806 1788 823 1472 
+Q 841 1156 916 820 
+Q 991 484 1158 254 
+Q 1325 25 1600 25 
+z
+" transform="scale(0.015625)"/><path id="Cmmi10-33" d="M 538 353 
+Q 538 497 644 600 
+Q 750 703 891 703 
+Q 978 703 1062 656 
+Q 1147 609 1194 525 
+Q 1241 441 1241 353 
+Q 1241 213 1137 106 
+Q 1034 0 891 0 
+Q 750 0 644 106 
+Q 538 213 538 353 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-3b" d="M 178 1056 
+L 178 1281 
+L 2156 4231 
+Q 2178 4263 2222 4263 
+L 2316 4263 
+Q 2388 4263 2388 4191 
+L 2388 1281 
+L 3016 1281 
+L 3016 1056 
+L 2388 1056 
+L 2388 428 
+Q 2388 297 2575 261 
+Q 2763 225 3009 225 
+L 3009 0 
+L 1247 0 
+L 1247 225 
+Q 1494 225 1681 261 
+Q 1869 297 1869 428 
+L 1869 1056 
+L 178 1056 
+z
+M 391 1281 
+L 1906 1281 
+L 1906 3547 
+L 391 1281 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmmi10-36" transform="translate(0 0.390625)"/><use xlink:href="#Cmr10-29" transform="translate(60.478573 0.390625)"/><use xlink:href="#Cmr10-28" transform="translate(158.164177 0.390625)"/><use xlink:href="#Cmmi10-33" transform="translate(208.164177 0.390625)"/><use xlink:href="#Cmr10-3b" transform="translate(235.849724 0.390625)"/></g></g><g id="line2d_17"><path d="M 159.299375 30.5815 
+L 166.099375 30.5815 
+L 172.899375 30.5815 
+" style="fill: none; stroke: var(--f-c2); stroke-width: 1.6; stroke-linecap: round"/></g><g id="text_14"><g style="fill: var(--f-ink)" transform="translate(179.699375 33.5565) scale(0.085 -0.085)"><defs><path id="Cmr10-64" d="M 594 0 
+L 594 225 
+Q 1394 225 1394 428 
+L 1394 3788 
+Q 1063 3628 556 3628 
+L 556 3853 
+Q 1341 3853 1741 4263 
+L 1831 4263 
+Q 1853 4263 1873 4245 
+Q 1894 4228 1894 4206 
+L 1894 428 
+Q 1894 225 2694 225 
+L 2694 0 
+L 594 0 
+z
+" transform="scale(0.015625)"/><path id="Cmr10-78" d="M 556 728 
+Q 622 541 758 387 
+Q 894 234 1080 148 
+Q 1266 63 1466 63 
+Q 1928 63 2103 422 
+Q 2278 781 2278 1294 
+Q 2278 1516 2270 1667 
+Q 2263 1819 2228 1959 
+Q 2169 2184 2020 2353 
+Q 1872 2522 1656 2522 
+Q 1441 2522 1286 2456 
+Q 1131 2391 1034 2303 
+Q 938 2216 863 2119 
+Q 788 2022 769 2016 
+L 697 2016 
+Q 681 2016 657 2036 
+Q 634 2056 634 2075 
+L 634 4213 
+Q 634 4228 654 4245 
+Q 675 4263 697 4263 
+L 716 4263 
+Q 1147 4056 1631 4056 
+Q 2106 4056 2547 4263 
+L 2566 4263 
+Q 2588 4263 2606 4247 
+Q 2625 4231 2625 4213 
+L 2625 4153 
+Q 2625 4122 2613 4122 
+Q 2394 3831 2064 3668 
+Q 1734 3506 1381 3506 
+Q 1125 3506 856 3578 
+L 856 2369 
+Q 1069 2541 1236 2614 
+Q 1403 2688 1663 2688 
+Q 2016 2688 2295 2484 
+Q 2575 2281 2725 1954 
+Q 2875 1628 2875 1288 
+Q 2875 903 2686 575 
+Q 2497 247 2172 53 
+Q 1847 -141 1466 -141 
+Q 1150 -141 886 21 
+Q 622 184 470 459 
+Q 319 734 319 1044 
+Q 319 1188 412 1278 
+Q 506 1369 647 1369 
+Q 788 1369 883 1276 
+Q 978 1184 978 1044 
+Q 978 906 883 811 
+Q 788 716 647 716 
+Q 625 716 597 720 
+Q 569 725 556 728 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmmi10-36" transform="translate(0 0.390625)"/><use xlink:href="#Cmr10-29" transform="translate(60.478573 0.390625)"/><use xlink:href="#Cmr10-28" transform="translate(158.164177 0.390625)"/><use xlink:href="#Cmmi10-33" transform="translate(208.164177 0.390625)"/><use xlink:href="#Cmr10-64" transform="translate(235.849724 0.390625)"/><use xlink:href="#Cmr10-78" transform="translate(285.849724 0.390625)"/></g></g></g></g><g id="axes_2"><g id="patch_5"><path d="M 270.880625 146.68 
+L 450.176563 146.68 
+L 450.176563 6.3055 
+L 270.880625 6.3055 
+L 270.880625 146.68 
+z
+" style="fill: none"/></g><g id="matplotlib.axis_3"><g id="xtick_6"><g id="line2d_18"><g><use xlink:href="#mec3bbc874b" x="270.880625" y="146.68" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_15"><g style="fill: var(--f-ink)" transform="translate(265.113906 160.031) scale(0.085 -0.085)"><defs><path id="LMRoman8-Regular-58" d="M 1299 352 
+C 1299 570 1126 710 947 710 
+C 730 710 589 538 589 358 
+C 589 141 762 0 941 0 
+C 1158 0 1299 173 1299 352 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#LMRoman8-Regular-79"/><use xlink:href="#LMRoman8-Regular-58" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-79" transform="translate(82.59375 0)"/></g></g></g><g id="xtick_7"><g id="line2d_19"><g><use xlink:href="#mec3bbc874b" x="300.763281" y="146.68" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_16"><g style="fill: var(--f-ink)" transform="translate(294.996563 160.031) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-79"/><use xlink:href="#LMRoman8-Regular-58" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-38" transform="translate(82.59375 0)"/></g></g></g><g id="xtick_8"><g id="line2d_20"><g><use xlink:href="#mec3bbc874b" x="330.645938" y="146.68" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_17"><g style="fill: var(--f-ink)" transform="translate(324.879219 160.031) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-52"/><use xlink:href="#LMRoman8-Regular-58" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-79" transform="translate(82.59375 0)"/></g></g></g><g id="xtick_9"><g id="line2d_21"><g><use xlink:href="#mec3bbc874b" x="360.528594" y="146.68" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_18"><g style="fill: var(--f-ink)" transform="translate(354.761875 160.031) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-52"/><use xlink:href="#LMRoman8-Regular-58" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-38" transform="translate(82.59375 0)"/></g></g></g><g id="xtick_10"><g id="line2d_22"><g><use xlink:href="#mec3bbc874b" x="390.41125" y="146.68" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_19"><g style="fill: var(--f-ink)" transform="translate(384.644531 160.031) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-6b"/><use xlink:href="#LMRoman8-Regular-58" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-79" transform="translate(82.59375 0)"/></g></g></g><g id="xtick_11"><g id="line2d_23"><g><use xlink:href="#mec3bbc874b" x="420.293906" y="146.68" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_20"><g style="fill: var(--f-ink)" transform="translate(414.527188 160.031) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-6b"/><use xlink:href="#LMRoman8-Regular-58" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-38" transform="translate(82.59375 0)"/></g></g></g><g id="xtick_12"><g id="line2d_24"><g><use xlink:href="#mec3bbc874b" x="450.176563" y="146.68" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_21"><g style="fill: var(--f-ink)" transform="translate(444.409844 160.031) scale(0.085 -0.085)"><defs><path id="LMRoman8-Regular-6a" d="M 3110 1094 
+C 3110 1626 2688 2112 2035 2253 
+C 2541 2432 2918 2867 2918 3379 
+C 2918 3891 2342 4256 1677 4256 
+C 992 4256 474 3885 474 3398 
+C 474 3162 634 3059 800 3059 
+C 998 3059 1126 3200 1126 3386 
+C 1126 3622 922 3712 781 3718 
+C 1050 4070 1542 4090 1658 4090 
+C 1824 4090 2310 4038 2310 3379 
+C 2310 2931 2125 2662 2035 2560 
+C 1843 2362 1696 2349 1306 2323 
+C 1184 2317 1133 2310 1133 2227 
+C 1133 2138 1190 2138 1299 2138 
+L 1619 2138 
+C 2125 2138 2445 1766 2445 1094 
+C 2445 294 1990 58 1651 58 
+C 1299 58 819 186 595 525 
+C 826 525 986 672 986 883 
+C 986 1088 838 1235 634 1235 
+C 461 1235 282 1126 282 870 
+C 282 262 934 -134 1664 -134 
+C 2515 -134 3110 454 3110 1094 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#LMRoman8-Regular-6a"/><use xlink:href="#LMRoman8-Regular-58" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-79" transform="translate(82.59375 0)"/></g></g></g><g id="text_22"><g style="fill: var(--f-ink)" transform="translate(357.378594 173.74) scale(0.1 -0.1)"><defs><path id="Cmmi10-1d" d="M 775 -72 
+Q 413 -72 252 193 
+Q 91 459 91 844 
+Q 91 1097 136 1339 
+Q 181 1581 273 1829 
+Q 366 2078 484 2295 
+Q 603 2513 750 2719 
+Q 778 2759 825 2759 
+Q 866 2759 891 2734 
+Q 916 2709 916 2675 
+Q 916 2641 897 2613 
+Q 313 1809 313 1131 
+Q 313 838 448 627 
+Q 584 416 863 416 
+Q 1103 416 1308 556 
+Q 1513 697 1663 916 
+Q 1663 1028 1702 1265 
+Q 1741 1503 1823 1689 
+Q 1906 1875 2022 1875 
+Q 2169 1875 2169 1703 
+Q 2169 1603 2126 1451 
+Q 2084 1300 2032 1169 
+Q 1981 1038 1906 872 
+Q 1981 416 2363 416 
+Q 2584 416 2807 544 
+Q 3031 672 3203 880 
+Q 3375 1088 3473 1328 
+Q 3572 1569 3572 1784 
+Q 3572 1978 3511 2086 
+Q 3450 2194 3350 2312 
+Q 3250 2431 3250 2503 
+Q 3250 2628 3356 2731 
+Q 3463 2834 3584 2834 
+Q 3741 2834 3806 2692 
+Q 3872 2550 3872 2369 
+Q 3872 2075 3755 1628 
+Q 3638 1181 3488 884 
+Q 3281 481 2970 204 
+Q 2659 -72 2272 -72 
+Q 2025 -72 1873 76 
+Q 1722 225 1678 481 
+Q 1500 228 1272 78 
+Q 1044 -72 775 -72 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmmi10-1d" transform="translate(0 0.71875)"/></g></g></g><g id="matplotlib.axis_4"><g id="ytick_6"><g id="line2d_25"><g><use xlink:href="#mbc7660c3cb" x="270.880625" y="146.68" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_23"><g style="fill: var(--f-ink)" transform="translate(252.847188 150.1055) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-79"/><use xlink:href="#LMRoman8-Regular-58" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-79" transform="translate(82.59375 0)"/></g></g></g><g id="ytick_7"><g id="line2d_26"><g><use xlink:href="#mbc7660c3cb" x="270.880625" y="123.28425" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_24"><g style="fill: var(--f-ink)" transform="translate(252.847188 126.70975) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-79"/><use xlink:href="#LMRoman8-Regular-58" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-38" transform="translate(82.59375 0)"/></g></g></g><g id="ytick_8"><g id="line2d_27"><g><use xlink:href="#mbc7660c3cb" x="270.880625" y="99.8885" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_25"><g style="fill: var(--f-ink)" transform="translate(252.847188 103.314) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-52"/><use xlink:href="#LMRoman8-Regular-58" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-79" transform="translate(82.59375 0)"/></g></g></g><g id="ytick_9"><g id="line2d_28"><g><use xlink:href="#mbc7660c3cb" x="270.880625" y="76.49275" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_26"><g style="fill: var(--f-ink)" transform="translate(252.847188 79.91825) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-52"/><use xlink:href="#LMRoman8-Regular-58" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-38" transform="translate(82.59375 0)"/></g></g></g><g id="ytick_10"><g id="line2d_29"><g><use xlink:href="#mbc7660c3cb" x="270.880625" y="53.097" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_27"><g style="fill: var(--f-ink)" transform="translate(252.847188 56.5225) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-6b"/><use xlink:href="#LMRoman8-Regular-58" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-79" transform="translate(82.59375 0)"/></g></g></g><g id="ytick_11"><g id="line2d_30"><g><use xlink:href="#mbc7660c3cb" x="270.880625" y="29.70125" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_28"><g style="fill: var(--f-ink)" transform="translate(252.847188 33.12675) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-6b"/><use xlink:href="#LMRoman8-Regular-58" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-38" transform="translate(82.59375 0)"/></g></g></g><g id="ytick_12"><g id="line2d_31"><g><use xlink:href="#mbc7660c3cb" x="270.880625" y="6.3055" style="fill: var(--f-ink); stroke: var(--f-ink); stroke-width: 0.8"/></g></g><g id="text_29"><g style="fill: var(--f-ink)" transform="translate(252.847188 9.731) scale(0.085 -0.085)"><use xlink:href="#LMRoman8-Regular-6a"/><use xlink:href="#LMRoman8-Regular-58" transform="translate(53.09375 0)"/><use xlink:href="#LMRoman8-Regular-79" transform="translate(82.59375 0)"/></g></g></g><g id="text_30"><g style="fill: var(--f-ink)" transform="translate(246.347188 86.09275) rotate(-90) scale(0.1 -0.1)"><defs><path id="Cmmi10-27" d="M 178 -1203 
+Q 178 -1166 184 -1153 
+L 819 1403 
+Q 909 1747 1129 2076 
+Q 1350 2406 1662 2617 
+Q 1975 2828 2322 2828 
+Q 2600 2828 2808 2683 
+Q 3016 2538 3120 2302 
+Q 3225 2066 3225 1784 
+Q 3225 1475 3098 1144 
+Q 2972 813 2748 538 
+Q 2525 263 2234 95 
+Q 1944 -72 1625 -72 
+Q 1438 -72 1272 39 
+Q 1106 150 1013 331 
+L 634 -1178 
+Q 616 -1269 541 -1325 
+Q 466 -1381 372 -1381 
+Q 294 -1381 236 -1332 
+Q 178 -1284 178 -1203 
+z
+M 1638 97 
+Q 1978 97 2229 445 
+Q 2481 794 2614 1264 
+Q 2747 1734 2747 2059 
+Q 2747 2303 2640 2483 
+Q 2534 2663 2309 2663 
+Q 2031 2663 1818 2452 
+Q 1606 2241 1478 1956 
+Q 1350 1672 1269 1363 
+L 1094 647 
+Q 1134 416 1276 256 
+Q 1419 97 1638 97 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmmi10-27"/><use xlink:href="#Cmr10-77" transform="translate(51.708984 0)"/><use xlink:href="#Cmmi10-1d" transform="translate(90.527344 0)"/><use xlink:href="#Cmr10-44" transform="translate(152.734375 0)"/></g></g></g><g id="line2d_32"><path d="M 272.999243 -1 
+L 273.334196 15.582332 
+L 273.932647 36.585989 
+L 274.531098 51.27866 
+L 275.428775 66.666002 
+L 276.326452 77.404012 
+L 277.224129 85.364478 
+L 278.121806 91.524823 
+L 279.019483 96.447704 
+L 280.216386 101.669479 
+L 281.413289 105.810131 
+L 282.610191 109.181987 
+L 283.807094 111.986358 
+L 285.303222 114.896696 
+L 286.79935 117.309781 
+L 288.295479 119.34633 
+L 290.090833 121.40983 
+L 291.886187 123.15301 
+L 293.980766 124.875702 
+L 296.374572 126.529577 
+L 299.067603 128.08505 
+L 302.059859 129.526946 
+L 305.351342 130.850268 
+L 308.94205 132.056687 
+L 313.131209 133.228595 
+L 317.918819 134.335506 
+L 323.604107 135.412423 
+L 330.187072 136.424607 
+L 337.966939 137.387626 
+L 347.242934 138.302189 
+L 358.314284 139.162198 
+L 371.779439 139.97614 
+L 388.23685 140.739419 
+L 408.584195 141.452697 
+L 434.317602 142.122218 
+L 450.176563 142.44769 
+L 450.176563 142.44769 
+" clip-path="url(#p9f554cbf44)" style="fill: none; stroke: var(--f-c1); stroke-width: 1.6; stroke-linecap: round"/></g><g id="line2d_33"><path d="M 272.795646 -1 
+L 273.334196 16.388121 
+L 273.932647 29.858493 
+L 274.830324 43.988468 
+L 275.728001 53.983512 
+L 276.625678 61.532949 
+L 277.523355 67.494925 
+L 278.720258 73.789862 
+L 279.91716 78.788461 
+L 281.114063 82.882178 
+L 282.610191 87.089689 
+L 284.106319 90.561328 
+L 285.602448 93.489284 
+L 287.397802 96.463236 
+L 289.193156 98.988339 
+L 291.287735 101.502117 
+L 293.382315 103.656171 
+L 295.77612 105.776898 
+L 298.169926 107.612068 
+L 300.862957 109.407894 
+L 303.855213 111.139221 
+L 307.146696 112.790405 
+L 310.737404 114.35299 
+L 314.926563 115.928685 
+L 319.714173 117.474981 
+L 325.100235 118.963497 
+L 331.084749 120.377108 
+L 337.966939 121.762776 
+L 345.746806 123.092941 
+L 354.723576 124.391371 
+L 364.897249 125.631832 
+L 376.567049 126.827874 
+L 390.33143 128.006656 
+L 406.19039 129.135053 
+L 424.742381 130.226766 
+L 446.585855 131.283419 
+L 450.176563 131.43837 
+L 450.176563 131.43837 
+" clip-path="url(#p9f554cbf44)" style="fill: none; stroke: var(--f-c2); stroke-width: 1.6; stroke-linecap: round"/></g><g id="line2d_34"><path d="M 270.94039 99.8885 
+L 450.176563 99.8885 
+L 450.176563 99.8885 
+" clip-path="url(#p9f554cbf44)" style="fill: none; stroke: var(--f-c3); stroke-width: 1.6; stroke-linecap: round"/></g><g id="line2d_35"><path d="M 270.94039 146.633209 
+L 450.176563 6.3055 
+L 450.176563 6.3055 
+" clip-path="url(#p9f554cbf44)" style="fill: none; stroke: var(--f-c7); stroke-width: 1.6; stroke-linecap: round"/></g><g id="patch_6"><path d="M 270.880625 146.68 
+L 270.880625 6.3055 
+" style="fill: none; stroke: var(--f-ink); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/></g><g id="patch_7"><path d="M 270.880625 146.68 
+L 450.176563 146.68 
+" style="fill: none; stroke: var(--f-ink); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/></g><g id="legend_2"><g id="line2d_36"><path d="M 303.068594 17.8315 
+L 309.868594 17.8315 
+L 316.668594 17.8315 
+" style="fill: none; stroke: var(--f-c1); stroke-width: 1.6; stroke-linecap: round"/></g><g id="text_31"><g style="fill: var(--f-ink)" transform="translate(323.468594 20.8065) scale(0.085 -0.085)"><defs><path id="Cmmi10-62" d="M 359 -1472 
+Q 359 -1453 366 -1447 
+L 2591 4722 
+Q 2603 4759 2634 4779 
+Q 2666 4800 2706 4800 
+Q 2763 4800 2798 4765 
+Q 2834 4731 2834 4672 
+L 2834 4647 
+L 609 -1522 
+Q 572 -1600 488 -1600 
+Q 434 -1600 396 -1562 
+Q 359 -1525 359 -1472 
+z
+" transform="scale(0.015625)"/></defs><use xlink:href="#Cmr10-6"/><use xlink:href="#Cmr10-29" transform="translate(103.300838 0)"/><use xlink:href="#Cmr10-64" transform="translate(200.986443 0)"/><use xlink:href="#Cmmi10-62" transform="translate(250.986443 0)"/><use xlink:href="#Cmr10-64" transform="translate(300.986443 0)"/><use xlink:href="#Cmr10-28" transform="translate(350.986443 0)"/></g></g><g id="line2d_37"><path d="M 303.068594 31.0575 
+L 309.868594 31.0575 
+L 316.668594 31.0575 
+" style="fill: none; stroke: var(--f-c2); stroke-width: 1.6; stroke-linecap: round"/></g><g id="text_32"><g style="fill: var(--f-ink)" transform="translate(323.468594 34.0325) scale(0.085 -0.085)"><use xlink:href="#Cmr10-6"/><use xlink:href="#Cmr10-29" transform="translate(103.300838 0)"/><use xlink:href="#Cmr10-64" transform="translate(200.986443 0)"/><use xlink:href="#Cmmi10-62" transform="translate(250.986443 0)"/><use xlink:href="#Cmr10-3b" transform="translate(300.986443 0)"/></g></g><g id="line2d_38"><path d="M 367.753594 17.8315 
+L 374.553594 17.8315 
+L 381.353594 17.8315 
+" style="fill: none; stroke: var(--f-c3); stroke-width: 1.6; stroke-linecap: round"/></g><g id="text_33"><g style="fill: var(--f-ink)" transform="translate(388.153594 20.8065) scale(0.085 -0.085)"><use xlink:href="#Cmr10-6"/><use xlink:href="#Cmr10-29" transform="translate(103.300838 0)"/><use xlink:href="#Cmr10-64" transform="translate(200.986443 0)"/><use xlink:href="#Cmmi10-62" transform="translate(250.986443 0)"/><use xlink:href="#Cmr10-31" transform="translate(300.986443 0)"/></g></g><g id="line2d_39"><path d="M 367.753594 31.0575 
+L 374.553594 31.0575 
+L 381.353594 31.0575 
+" style="fill: none; stroke: var(--f-c7); stroke-width: 1.6; stroke-linecap: round"/></g><g id="text_34"><g style="fill: var(--f-ink)" transform="translate(388.153594 34.0325) scale(0.085 -0.085)"><use xlink:href="#Cmr10-6" transform="translate(0 0.421875)"/><use xlink:href="#Cmr10-29" transform="translate(103.300838 0.421875)"/><use xlink:href="#Cmr10-64" transform="translate(200.986443 0.421875)"/></g></g></g></g></g><defs><clipPath id="pa347460c35"><rect x="36.613438" y="6.3055" width="179.295938" height="140.3745"/></clipPath><clipPath id="p9f554cbf44"><rect x="270.880625" y="6.3055" width="179.295938" height="140.3745"/></clipPath></defs></svg><figcaption><span class="fig-n">Figure 1.4.</span> Left: the regulated Wightman function <span class="m">(\eps+it)^{-2\Delta}</span> for <span class="m">\Delta=\tfrac34</span> and two values of <span class="m">\eps</span> (solid: real part, dashed: imaginary part). Right: spectral densities <span class="m">\rho(\omega)=\omega^{2\Delta-1}/\Gamma(2\Delta)</span>. The density is integrable at <span class="m">\omega=0</span> for every <span class="m">\Delta&gt;0</span> and becomes a <span class="m">\delta</span>-function as <span class="m">\Delta\to0</span>.</figcaption></figure>
+<h2 id="w1-sec-8"><span class="num">1.8</span> Three kinds of correlators</h2>
+<p>We end by contrasting the three kinds of correlators that have appeared, since their different analytic properties will matter throughout Part I.</p>
+<div class="center"><div class="table-wrap"><table><thead><tr><th>correlator</th><th>what it is</th><th>behaviour under smearing</th></tr></thead><tbody><tr><td>Euclidean</td><td>one function per ordering of the <span class="m">\tau_k</span>, glued along <span class="m">\tau_i=\tau_j</span></td><td>mixes orderings; contact terms</td></tr><tr><td>Wightman</td><td>boundary value of a single holomorphic function</td><td>tempered distribution; no ambiguity</td></tr><tr><td>time-ordered</td><td>Wightman functions multiplied by <span class="m">\theta</span>-functions</td><td>contact terms at coincident times</td></tr></tbody></table></div></div>
+<p>Wightman functions are the best behaved. They can be smeared without changing the operator ordering, their singularities are harmless when integrated against test functions, and Fourier analysis works without any subtraction. Time-ordered correlators are obtained from Euclidean ones by rotating all times together, <span class="m">\tau_k=e^{i\theta}t_k</span> with <span class="m">\theta</span> from <span class="m">0</span> to <span class="m">\pi/2</span> (we will justify this next week), and they inherit the Euclidean difficulties: multiplying a distribution by <span class="m">\theta(t)</span> is ambiguous at <span class="m">t=0</span>, and the ambiguity is a contact term. In the harmonic oscillator, for instance, the Fourier transform of <span class="m">e^{-i\omega\abs t}/2m\omega</span> is <span class="m">\frac{i}{m}\,(E^2-\omega^2+i0)^{-1}</span>, the Feynman propagator, while the Wightman function transforms into <span class="m">\frac{\pi}{m\omega}\delta(E-\omega)</span>, a positive measure supported on the spectrum.</p>
+<section class="summary"><div class="summary-head">Summary</div><ul><li>A Euclidean correlator is a collection of functions, one for each ordering of the Euclidean times. Each is holomorphic in the region <span class="m">\Re\tau_1&gt;\dots&gt;\Re\tau_n</span>; the only input is <span class="m">H\ge0</span>.</li>
+<li>Wightman functions are the boundary values of these functions at imaginary <span class="m">\tau_k=it_k</span>. The operator ordering is the order of the infinitesimal real parts: <span class="m">\Im t_1&lt;\dots&lt;\Im t_n</span> for <span class="m">\lvac\cO_1\cdots\cO_n\vac</span>.</li>
+<li>The boundary values exist as tempered distributions whenever the holomorphic function grows at most like a power near the boundary, which is the case for local operators.</li>
+<li>The Fourier transform of a Wightman two-point function is the spectral density: supported at positive energy because of the half-plane of analyticity, and positive because of unitarity. For a power law this gives <span class="m">\Delta\ge0</span>.</li></ul></section>
+<h2 id="w1-sec-9"><span class="num">1.9</span> Exercises</h2>
+<p>The first three exercises consolidate the lectures. The others introduce correlators at finite temperature, which are governed by the same ideas and are the starting point of thermal field theory.</p>
+<div class="exercise" id="w1-ex-1"><p><span class="thm-head">Exercise 1.1 <span class="thm-title">(Orderings in the harmonic oscillator)</span>.</span> For the harmonic oscillator of Example <a class="ref" href="#w1-thm-2">1.2</a>, compute the Euclidean three-point function <span class="m">\lvac x^E(\tau_1)\,\nord{x^2}^E(\tau_2)\,x^E(\tau_3)\vac</span> for <span class="m">\tau_1&gt;\tau_2&gt;\tau_3</span>, where <span class="m">\nord{x^2}=x^2-\lvac x^2\vac</span>. Continue it to obtain the Wightman function <span class="m">\lvac x(t_1)\nord{x^2}(t_2)x(t_3)\vac</span>, and verify directly in the operator formalism that the result is correct for all real <span class="m">t_k</span>. Then obtain <span class="m">\lvac\nord{x^2}(t_2)\,x(t_1)\,x(t_3)\vac</span> from the appropriate Euclidean ordering. Which domains of holomorphy did you use?</p></div>
+<div class="exercise" id="w1-ex-2"><p><span class="thm-head">Exercise 1.2 <span class="thm-title">(Complete monotonicity)</span>.</span> 
+Let <span class="m">G(\tau)=\lvac\cO^{\dagger E}(\tau)\cO^E(0)\vac</span> for <span class="m">\tau&gt;0</span> in a unitary theory.</p>
+<ol class="alpha"><li>Show that <span class="m">(-1)^n\pd_\tau^nG(\tau)\ge0</span> for all <span class="m">n\ge0</span>. Such functions are called <em>completely monotone</em>. (Bernstein’s theorem states the converse: every completely monotone function is the Laplace transform of a positive measure.)</li>
+<li>Show that <span class="m">\log G(\tau)</span> is convex.</li>
+<li>Decide which of the following can be Euclidean two-point functions in a unitary theory: <span class="m">e^{-\tau^2}</span>, <span class="m">\ (1+\tau^2)^{-1}</span>, <span class="m">\ (1+\tau)^{-3}</span>, <span class="m">\ \tau^{-1}e^{-m\tau}</span>. For those that can, find the spectral density.</li></ol></div>
+<div class="exercise" id="w1-ex-3"><p><span class="thm-head">Exercise 1.3 <span class="thm-title">(Gram matrices)</span>.</span> For the power-law two-point function, compute the determinant of the <span class="m">2\times2</span> matrix <span class="m">M_{ij}=(\tau_i+\tau_j)^{-2\Delta}</span> and show explicitly that it is negative when <span class="m">\Delta&lt;0</span>, for any <span class="m">\tau_1\ne\tau_2</span>. For <span class="m">\Delta&gt;0</span>, prove positivity of the <span class="m">n\times n</span> matrix without using the spectral representation in the case <span class="m">2\Delta=1</span> (the Cauchy matrix; its determinant is known in closed form).</p></div>
+<div class="exercise" id="w1-ex-4"><p><span class="thm-head">Exercise 1.4 <span class="thm-title">(Distributions with integer powers)</span>.</span> The distributions <span class="m">(t\mp i0)^{-n}</span> for positive integer <span class="m">n</span> are defined by Lemma <a class="ref" href="#w1-thm-7">1.7</a>.</p>
+<ol class="alpha"><li>Show that <span class="m">(t-i0)^{-n}-(t+i0)^{-n}=\dfrac{2\pi i\,(-1)^{n-1}}{(n-1)!}\,\delta^{(n-1)}(t)</span>.</li>
+<li>Verify that for <span class="m">2\Delta=1</span> the two descriptions of the Wightman function agree: the Fourier transform of <span class="m">-i\,(t-i0)^{-1}</span> is <span class="m">2\pi\theta(\omega)</span>.</li>
+<li>For <span class="m">2\Delta=2</span>, describe <span class="m">\lim_{\eps\to0}(\eps+it)^{-2}</span> as a functional on test functions without reference to a limit. This is an example of a Hadamard finite part.</li></ol></div>
+<div class="exercise" id="w1-ex-5"><p><span class="thm-head">Exercise 1.5 <span class="thm-title">(The time-ordered correlator)</span>.</span> For <span class="m">0&lt;\Delta&lt;\half</span> the time-ordered two-point function <span class="m">\lvac\Tord\{\cO(t)\cO(0)\}\vac=(i\abs t+\eps)^{-2\Delta}</span> is locally integrable. Show that its Fourier transform is</p>
+<div class="eq" id="w1-eq-30"><div class="md">G_{\Tord}(\omega)=2\sin(\pi\Delta)\,\Gamma(1-2\Delta)\,e^{-i\pi\Delta}\,\abs{\omega}^{2\Delta-1},</div><span class="eqno">(1.30)</span></div>
+<p>and check that its real part is the average of the two Wightman functions. What goes wrong for <span class="m">\Delta\ge\half</span>, and why does the Wightman function not have this problem?</p></div>
+<div class="exercise" id="w1-ex-6"><p><span class="thm-head">Exercise 1.6 <span class="thm-title">(Finite temperature: the KMS condition)</span>.</span> 
+At inverse temperature <span class="m">\beta</span>, define <span class="m">\vev{A(\tau)B(0)}_\beta=Z^{-1}\Tr\big(e^{-\beta H}A^E(\tau)B(0)\big)</span>.</p>
+<ol class="alpha"><li>Show that the trace converges for <span class="m">0&lt;\Re\tau&lt;\beta</span> and defines a holomorphic function in this strip. Compare with the half-plane of Theorem <a class="ref" href="#w1-thm-5">1.5</a>: what has changed, and why?</li>
+<li>Show that the two boundary values of this single function are the two thermal Wightman functions: <span class="m">\vev{A(t)B(0)}_\beta</span> at <span class="m">\tau=it</span>, and <span class="m">\vev{B(0)A(t)}_\beta</span> at <span class="m">\tau=\beta+it</span>. This is the Kubo–Martin–Schwinger (KMS) condition.</li>
+<li>Deduce that the Fourier transforms of the two orderings are related by <span class="m">G_{BA}(\omega)=e^{-\beta\omega}G_{AB}(\omega)</span>, and interpret this as detailed balance.</li>
+<li><p>In a one-dimensional scale-invariant theory the thermal two-point function is</p>
+<div class="eq" id="w1-eq-31"><div class="md">\vev{\cO^E(\tau)\cO^E(0)}_\beta=\Big(\frac{\pi}{\beta}\Big)^{2\Delta}\frac{1}{\sin^{2\Delta}(\pi\tau/\beta)} .</div><span class="eqno">(1.31)</span></div>
+<p>Verify (a) and (b), find the Wightman function, and show that it decays exponentially at late times. What is the decay rate?</p></li></ol></div>
+<div class="exercise" id="w1-ex-7"><p><span class="thm-head">Exercise 1.7 <span class="thm-title">(A thermal spectral density)</span>.</span> Continuing Exercise <a class="ref" href="#w1-ex-6">1.6</a>(d), show that the Fourier transform of the thermal Wightman function is</p>
+<div class="eq" id="w1-eq-32"><div class="md">G_\beta(\omega)=\Big(\frac{2\pi}{\beta}\Big)^{2\Delta-1}\frac{e^{\beta\omega/2}}{\Gamma(2\Delta)}\,\Big|\Gamma\Big(\Delta+\frac{i\beta\omega}{2\pi}\Big)\Big|^2 .</div><span class="eqno">(1.32)</span></div>
+<p>Check that it is positive for all real <span class="m">\omega</span>, that it satisfies detailed balance, and that it reduces to <a class="ref" href="#w1-eq-28">(1.28)</a> as <span class="m">\beta\to\infty</span>. Where are its poles in the complex <span class="m">\omega</span>-plane, and what do they have to do with the decay rate found above? (Hint: substitute <span class="m">u=e^{2\pi t/\beta}</span> and recognise a Beta function.)</p></div>
+<div class="exercise" id="w1-ex-8"><p><span class="thm-head">Exercise 1.8 <span class="thm-title">(Non-local operators)</span>.</span> Let <span class="m">W=\int_0^L\dd\tau'\,g(\tau')\,\cO^E(\tau')</span> be an operator smeared over an interval of Euclidean time. Show that <span class="m">\lvac W^{E}(\tau)\,W\vac</span> is well defined only for <span class="m">\tau&gt;L</span>, and that the matrix elements of <span class="m">W</span> between energy eigenstates can grow exponentially with the energy. Explain why Lemma <a class="ref" href="#w1-thm-7">1.7</a> does not apply, and why this is the generic situation for line and surface operators.</p></div>
+<h2 id="w1-further-reading">Further reading</h2>
+<ul class="reading"><li>T. Hartman, <em>Lorentzian Methods in CFT and QFT: Positivity, Causality, and the ANEC</em>, TASI lectures (2025). The presentation of this week follows these lectures and J. Zheng, <em>Notes on Analytic Properties of Lorentzian Conformal Field Theory</em>, chapter 2.</li>
+<li>D. Simmons-Duffin, <em>TASI Lectures on Conformal Field Theory in Lorentzian Signature</em> (2019), section 2.</li>
+<li>R. F. Streater and A. S. Wightman, <em>PCT, Spin and Statistics, and All That</em>, chapter 2, for distributions and boundary values of holomorphic functions.</li>
+<li>I. M. Gel’fand and G. E. Shilov, <em>Generalized Functions</em>, vol. 1, for the distributions <span class="m">(t\pm i0)^\lambda</span>.</li></ul>
+<footer class="pager"><a class="prev" href="index.html"><span>Back to</span>Syllabus</a><a class="next" href="week02.html"><span>Next</span>Week 2: The forward tube, lightcones and operator orderings</a></footer></article>
+</main>
+<aside id="toc" aria-label="On this page">
+<div class="toc-title">On this page</div><ul>
+<li class="toc-lec"><a href="#w1-lec-1"><span>Lecture 1</span> Euclidean correlators and their continuation</a></li>
+<li><a href="#w1-sec-1"><span class="num">1.1</span> The setting</a></li>
+<li><a href="#w1-sec-2"><span class="num">1.2</span> Euclidean correlators</a></li>
+<li><a href="#w1-sec-3"><span class="num">1.3</span> Analytic continuation in time</a></li>
+<li><a href="#w1-sec-4"><span class="num">1.4</span> Lorentzian correlators</a></li>
+<li class="toc-lec"><a href="#w1-lec-2"><span>Lecture 2</span> Wightman functions are distributions</a></li>
+<li><a href="#w1-sec-5"><span class="num">1.5</span> Why smearing is necessary</a></li>
+<li><a href="#w1-sec-6"><span class="num">1.6</span> Boundary values of holomorphic functions</a></li>
+<li><a href="#w1-sec-7"><span class="num">1.7</span> Worked example: the two-point function in one dimension</a></li>
+<li><a href="#w1-sec-8"><span class="num">1.8</span> Three kinds of correlators</a></li>
+<li><a href="#w1-sec-9"><span class="num">1.9</span> Exercises</a></li>
+<li><a href="#w1-further-reading">Further reading</a></li>
+</ul>
+</aside>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/viz.js"></script>
+<script src="assets/widgets-p1.js"></script>
+<script src="assets/widgets-p2.js"></script>
+<script src="assets/widgets-p3.js"></script>
+<script src="assets/widgets-p4.js"></script>
+<script src="assets/notes.js"></script>
+</body>
+</html>
